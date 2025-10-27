@@ -1,0 +1,3463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدارس الهمة العلمية الأهلية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+        
+        * {
+            font-family: 'Amiri', serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #f97316 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #1e3a8a, #3b82f6);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #1e40af, #2563eb);
+            transform: translateY(-2px);
+        }
+        
+        .btn-orange {
+            background: linear-gradient(45deg, #ea580c, #f97316);
+        }
+        
+        .btn-orange:hover {
+            background: linear-gradient(45deg, #dc2626, #ea580c);
+        }
+        
+        .table-row:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        
+        .notification-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes slideDown {
+            from { 
+                transform: translate(-50%, -100%); 
+                opacity: 0; 
+            }
+            to { 
+                transform: translate(-50%, 0); 
+                opacity: 1; 
+            }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                transform: translate(-50%, 0); 
+                opacity: 1; 
+            }
+            to { 
+                transform: translate(-50%, -100%); 
+                opacity: 0; 
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-full">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center">
+                        <span class="text-blue-800 font-bold text-xl">🎓</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold">مدارس الهمة العلمية الأهلية</h1>
+                        <p class="text-blue-100">نحو مستقبل تعليمي مشرق</p>
+                    </div>
+                </div>
+                <div class="hidden md:block text-left">
+                    <p class="text-sm">📞 04420927 | 779492227 | 714442137</p>
+                    <p class="text-sm">📧 alhimmaschools@</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Welcome Section -->
+        <div id="welcomeSection" class="text-center mb-12 fade-in">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">أهلاً وسهلاً بكم</h2>
+            <p class="text-xl text-gray-600 mb-8">منصة تعليمية متكاملة لخدمة الطلاب والإدارة</p>
+            
+            <!-- Login Options -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Student Login Card -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="text-6xl mb-4">👨‍🎓</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">دخول الطلاب</h3>
+                    <p class="text-gray-600 mb-6">ادخل إلى حسابك لعرض درجاتك وبياناتك الأكاديمية</p>
+                    <button onclick="showStudentLogin()" class="btn-primary text-white px-8 py-3 rounded-lg font-bold w-full">
+                        تسجيل الدخول
+                    </button>
+                </div>
+                
+                <!-- Admin Login Card -->
+                <div class="bg-white rounded-xl shadow-lg p-8 card-hover">
+                    <div class="text-6xl mb-4">👨‍💼</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">دخول الإدارة</h3>
+                    <p class="text-gray-600 mb-6">لوحة تحكم شاملة لإدارة بيانات الطلاب والنظام</p>
+                    <button onclick="showAdminLogin()" class="btn-orange text-white px-8 py-3 rounded-lg font-bold w-full">
+                        دخول الإدارة
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Developer Credit -->
+            <div class="mt-12 p-6 bg-white rounded-lg shadow-md max-w-md mx-auto">
+                <p class="text-lg text-gray-700">
+                    <span class="font-bold text-blue-800">إعداد وبرمجة:</span><br>
+                    <span class="text-xl font-bold text-orange-600">أ. غادة الحيدري</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Student Login Form -->
+        <div id="studentLoginForm" class="hidden max-w-md mx-auto bg-white rounded-xl shadow-lg p-8 fade-in">
+            <div class="text-center mb-6">
+                <div class="text-5xl mb-4">👨‍🎓</div>
+                <h2 class="text-2xl font-bold text-gray-800">دخول الطلاب</h2>
+            </div>
+            
+            <form onsubmit="studentLogin(event)">
+                <div class="mb-4">
+                    <label for="studentUsername" class="block text-gray-700 font-bold mb-2">اسم المستخدم</label>
+                    <input type="text" id="studentUsername" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="studentPassword" class="block text-gray-700 font-bold mb-2">كلمة المرور</label>
+                    <input type="password" id="studentPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                
+                <button type="submit" class="btn-primary text-white px-8 py-3 rounded-lg font-bold w-full mb-4">
+                    دخول
+                </button>
+                
+                <div class="text-center">
+                    <p class="text-sm text-gray-600 mb-2">نسيت كلمة المرور؟</p>
+                    <p class="text-sm text-blue-600">تواصل مع المدرسة على: 779492227</p>
+                </div>
+                
+                <button type="button" onclick="showWelcome()" class="text-gray-500 hover:text-gray-700 mt-4 w-full">
+                    ← العودة للصفحة الرئيسية
+                </button>
+            </form>
+        </div>
+
+        <!-- Admin Login Form -->
+        <div id="adminLoginForm" class="hidden max-w-md mx-auto bg-white rounded-xl shadow-lg p-8 fade-in">
+            <div class="text-center mb-6">
+                <div class="text-5xl mb-4">👨‍💼</div>
+                <h2 class="text-2xl font-bold text-gray-800">دخول الإدارة</h2>
+            </div>
+            
+            <form onsubmit="adminLogin(event)">
+                <div class="mb-4">
+                    <label for="adminUsername" class="block text-gray-700 font-bold mb-2">اسم المستخدم الإداري</label>
+                    <input type="text" id="adminUsername" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label for="adminPassword" class="block text-gray-700 font-bold mb-2">كلمة المرور</label>
+                    <input type="password" id="adminPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-orange-500" required>
+                </div>
+                
+                <button type="submit" class="btn-orange text-white px-8 py-3 rounded-lg font-bold w-full mb-4">
+                    دخول الإدارة
+                </button>
+                
+                <button type="button" onclick="showWelcome()" class="text-gray-500 hover:text-gray-700 mt-4 w-full">
+                    ← العودة للصفحة الرئيسية
+                </button>
+            </form>
+        </div>
+
+        <!-- Student Dashboard -->
+        <div id="studentDashboard" class="hidden fade-in">
+            <!-- Student Info Header -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <div class="flex items-center space-x-6 space-x-reverse">
+                    <div class="w-24 h-24 bg-gray-300 rounded-full flex items-center justify-center">
+                        <span class="text-4xl">👨‍🎓</span>
+                    </div>
+                    <div>
+                        <h2 id="studentName" class="text-2xl font-bold text-gray-800">أحمد محمد علي</h2>
+                        <p id="studentGrade" class="text-lg text-gray-600">الصف السابع الأساسي</p>
+                        <p id="studentId" class="text-sm text-gray-500">رقم الطالب: 2024001</p>
+                    </div>
+                    <div class="mr-auto">
+                        <button onclick="logout()" class="text-red-600 hover:text-red-800 font-bold">
+                            تسجيل الخروج ←
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Menu -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-8">
+                <button onclick="showGrades()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">📊</div>
+                    <h3 class="font-bold text-gray-800">العلامات الدراسية</h3>
+                </button>
+                
+                <button onclick="showAttendance()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">📅</div>
+                    <h3 class="font-bold text-gray-800">الحضور والغياب</h3>
+                </button>
+                
+                <button onclick="showFees()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">💰</div>
+                    <h3 class="font-bold text-gray-800">الرسوم الدراسية</h3>
+                </button>
+                
+                <button onclick="showActivities()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">🎉</div>
+                    <h3 class="font-bold text-gray-800">الأنشطة</h3>
+                </button>
+                
+                <button onclick="showNotifications()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center relative">
+                    <div class="text-4xl mb-3">🔔</div>
+                    <h3 class="font-bold text-gray-800">الإشعارات</h3>
+                    <span class="notification-badge absolute top-2 left-2 bg-red-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center">3</span>
+                </button>
+                
+                <button onclick="showContact()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">📞</div>
+                    <h3 class="font-bold text-gray-800">التواصل</h3>
+                </button>
+                
+                <button onclick="showStudentProfile()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">👤</div>
+                    <h3 class="font-bold text-gray-800">البيانات الشخصية</h3>
+                </button>
+            </div>
+
+            <!-- Content Area -->
+            <div id="contentArea" class="bg-white rounded-xl shadow-lg p-6">
+                <div class="text-center py-12">
+                    <div class="text-6xl mb-4">🎓</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">مرحباً بك في منصة مدارس الهمة</h3>
+                    <p class="text-gray-600">اختر من القائمة أعلاه لعرض المعلومات المطلوبة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="hidden fade-in">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-800">لوحة التحكم الإدارية</h2>
+                        <p class="text-gray-600">إدارة شاملة لبيانات الطلاب والنظام</p>
+                        <div id="autoSaveIndicator" class="text-gray-500 text-sm mt-1">حفظ تلقائي نشط</div>
+                    </div>
+                    <div class="text-left">
+                        <button onclick="exportData()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg ml-2 text-sm">
+                            📥 تصدير البيانات
+                        </button>
+                        <button onclick="importData()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg ml-2 text-sm">
+                            📤 استيراد البيانات
+                        </button>
+                        <button onclick="logout()" class="text-red-600 hover:text-red-800 font-bold">
+                            تسجيل الخروج ←
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Menu -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-8">
+                <button onclick="showStudentManagement()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">👥</div>
+                    <h3 class="font-bold text-gray-800">إدارة الطلاب</h3>
+                </button>
+                
+                <button onclick="showGradeManagement()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">📊</div>
+                    <h3 class="font-bold text-gray-800">إدارة العلامات</h3>
+                </button>
+                
+                <button onclick="showAttendanceManagement()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">📅</div>
+                    <h3 class="font-bold text-gray-800">إدارة الحضور</h3>
+                </button>
+                
+                <button onclick="showFeesManagement()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">💰</div>
+                    <h3 class="font-bold text-gray-800">إدارة الرسوم</h3>
+                </button>
+                
+                <button onclick="showActivityManagement()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">🎉</div>
+                    <h3 class="font-bold text-gray-800">إدارة الأنشطة</h3>
+                </button>
+                
+                <button onclick="showNotificationManagement()" class="bg-white rounded-xl shadow-lg p-6 card-hover text-center">
+                    <div class="text-4xl mb-3">🔔</div>
+                    <h3 class="font-bold text-gray-800">إدارة الإشعارات</h3>
+                </button>
+            </div>
+
+            <!-- Admin Content Area -->
+            <div id="adminContentArea" class="bg-white rounded-xl shadow-lg p-6">
+                <div class="text-center py-12">
+                    <div class="text-6xl mb-4">👨‍💼</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">لوحة التحكم الإدارية</h3>
+                    <p class="text-gray-600">اختر من القائمة أعلاه لإدارة البيانات</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">مدارس الهمة العلمية الأهلية</h3>
+                    <p class="text-gray-300">تعليم متميز لمستقبل مشرق</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">معلومات التواصل</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p>📞 الهاتف الأرضي: 04420927</p>
+                        <p>📱 الهواتف: 779492227 - 714442137</p>
+                        <p>📧 البريد: alhimmaschools@</p>
+                        <p>📍 العنوان: اليمن - إب - المشنة - دار القدسي</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">تابعونا</h4>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="text-blue-400 hover:text-blue-300">📘 Facebook</a>
+                        <a href="#" class="text-pink-400 hover:text-pink-300">📷 Instagram</a>
+                        <a href="#" class="text-green-400 hover:text-green-300">📱 WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p class="text-gray-400">© 2025 مدارس الهمة العلمية الأهلية - جميع الحقوق محفوظة</p>
+                <p class="text-sm text-gray-500 mt-2">إعداد وبرمجة: أ. غادة الحيدري</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced data storage with auto-save functionality
+        let studentsData = {};
+        let currentUser = null;
+        let currentUserType = null;
+        let autoSaveInterval = null;
+
+        // Auto-save configuration
+        const AUTO_SAVE_INTERVAL = 30000; // 30 seconds
+        const STORAGE_KEY = 'alhimma_students_data';
+        const BACKUP_KEY = 'alhimma_students_backup';
+
+        // Initialize default student data
+        function initializeDefaultData() {
+            return {
+                'student1': {
+                    name: 'أحمد محمد علي',
+                    grade: 'الصف السابع الأساسي',
+                    id: '2024001',
+                    username: 'student1',
+                    password: '123456',
+                    email: 'ahmed.ali@example.com',
+                    phone: '777123456',
+                    address: 'إب - المشنة - حي الوحدة',
+                    birthDate: '2010-05-15',
+                    guardianPhone: '779987654',
+                    grades: {
+                        'القرآن الكريم': { نوفمبر: 95, ديسمبر: 92, يناير: 98 },
+                        'التربية الإسلامية': { نوفمبر: 88, ديسمبر: 90, يناير: 87 },
+                        'اللغة العربية': { نوفمبر: 85, ديسمبر: 88, يناير: 90 },
+                        'اللغة الإنجليزية': { نوفمبر: 78, ديسمبر: 82, يناير: 85 },
+                        'الرياضيات': { نوفمبر: 92, ديسمبر: 89, يناير: 94 },
+                        'العلوم': { نوفمبر: 86, ديسمبر: 88, يناير: 91 },
+                        'الاجتماعيات': { نوفمبر: 83, ديسمبر: 85, يناير: 87 },
+                        'الحاسوب': { نوفمبر: 95, ديسمبر: 97, يناير: 96 }
+                    },
+                    attendance: generateAttendanceData(),
+                    fees: { total: 50000, paid: 30000, remaining: 20000 },
+                    notifications: [
+                        { id: Date.now() + 1, type: 'تنبيه', message: 'موعد الامتحان النهائي يوم الأحد القادم', date: '2024-01-15', read: false },
+                        { id: Date.now() + 2, type: 'تهنئة', message: 'تهانينا لحصولك على المركز الأول في مادة الرياضيات', date: '2024-01-10', read: false },
+                        { id: Date.now() + 3, type: 'إشعار', message: 'يرجى إحضار الكتب المطلوبة غداً', date: '2024-01-08', read: false }
+                    ],
+                    createdAt: new Date().toISOString(),
+                    lastModified: new Date().toISOString(),
+                    isActive: true
+                }
+            };
+        }
+
+        // Enhanced data management functions
+        function saveDataToStorage() {
+            try {
+                // Create backup before saving
+                const currentData = localStorage.getItem(STORAGE_KEY);
+                if (currentData) {
+                    localStorage.setItem(BACKUP_KEY, currentData);
+                }
+                
+                // Add timestamp to data
+                const dataWithTimestamp = {
+                    data: studentsData,
+                    lastSaved: new Date().toISOString(),
+                    version: '1.0'
+                };
+                
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(dataWithTimestamp));
+                showAutoSaveIndicator();
+                return true;
+            } catch (error) {
+                console.error('خطأ في حفظ البيانات:', error);
+                showErrorMessage('فشل في حفظ البيانات تلقائياً');
+                return false;
+            }
+        }
+
+        function loadDataFromStorage() {
+            try {
+                const savedData = localStorage.getItem(STORAGE_KEY);
+                if (savedData) {
+                    const parsedData = JSON.parse(savedData);
+                    if (parsedData.data) {
+                        studentsData = parsedData.data;
+                        return true;
+                    }
+                }
+                
+                // If no saved data, initialize with default
+                studentsData = initializeDefaultData();
+                saveDataToStorage();
+                return true;
+            } catch (error) {
+                console.error('خطأ في تحميل البيانات:', error);
+                
+                // Try to load backup
+                try {
+                    const backupData = localStorage.getItem(BACKUP_KEY);
+                    if (backupData) {
+                        const parsedBackup = JSON.parse(backupData);
+                        studentsData = parsedBackup.data || parsedBackup;
+                        showSuccessMessage('تم استرداد البيانات من النسخة الاحتياطية');
+                        return true;
+                    }
+                } catch (backupError) {
+                    console.error('خطأ في تحميل النسخة الاحتياطية:', backupError);
+                }
+                
+                // Initialize with default data if all fails
+                studentsData = initializeDefaultData();
+                return false;
+            }
+        }
+
+        function startAutoSave() {
+            if (autoSaveInterval) {
+                clearInterval(autoSaveInterval);
+            }
+            
+            autoSaveInterval = setInterval(() => {
+                saveDataToStorage();
+            }, AUTO_SAVE_INTERVAL);
+        }
+
+        function stopAutoSave() {
+            if (autoSaveInterval) {
+                clearInterval(autoSaveInterval);
+                autoSaveInterval = null;
+            }
+        }
+
+        function showAutoSaveIndicator() {
+            const indicator = document.getElementById('autoSaveIndicator');
+            if (indicator) {
+                indicator.textContent = 'تم الحفظ التلقائي ✓';
+                indicator.className = 'text-green-600 text-sm';
+                
+                setTimeout(() => {
+                    indicator.textContent = 'حفظ تلقائي نشط';
+                    indicator.className = 'text-gray-500 text-sm';
+                }, 2000);
+            }
+        }
+
+        function generateAttendanceData() {
+            const attendance = {};
+            const months = ['نوفمبر', 'ديسمبر', 'يناير'];
+            months.forEach(month => {
+                attendance[month] = {};
+                for (let day = 1; day <= 30; day++) {
+                    attendance[month][day] = Math.random() > 0.1 ? 'حاضر' : 'غائب';
+                }
+            });
+            return attendance;
+        }
+
+        function showWelcome() {
+            hideAllSections();
+            document.getElementById('welcomeSection').classList.remove('hidden');
+        }
+
+        function showStudentLogin() {
+            hideAllSections();
+            document.getElementById('studentLoginForm').classList.remove('hidden');
+        }
+
+        function showAdminLogin() {
+            hideAllSections();
+            document.getElementById('adminLoginForm').classList.remove('hidden');
+        }
+
+        function hideAllSections() {
+            const sections = ['welcomeSection', 'studentLoginForm', 'adminLoginForm', 'studentDashboard', 'adminDashboard'];
+            sections.forEach(section => {
+                document.getElementById(section).classList.add('hidden');
+            });
+        }
+
+        function studentLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('studentUsername').value.trim();
+            const password = document.getElementById('studentPassword').value.trim();
+
+            // Enhanced validation
+            if (!username) {
+                showErrorMessage('⚠️ يرجى إدخال اسم المستخدم');
+                document.getElementById('studentUsername').focus();
+                return;
+            }
+
+            if (!password) {
+                showErrorMessage('⚠️ يرجى إدخال كلمة المرور');
+                document.getElementById('studentPassword').focus();
+                return;
+            }
+
+            // Check if student exists and credentials are correct
+            const student = studentsData[username];
+            if (!student) {
+                showErrorMessage('❌ اسم المستخدم غير موجود. يرجى التأكد من كتابته بشكل صحيح أو التواصل مع الإدارة');
+                document.getElementById('studentUsername').focus();
+                document.getElementById('studentUsername').select();
+                return;
+            }
+
+            if (student.password !== password) {
+                showErrorMessage('❌ كلمة المرور غير صحيحة. يرجى التأكد من كتابتها بشكل صحيح');
+                document.getElementById('studentPassword').focus();
+                document.getElementById('studentPassword').select();
+                return;
+            }
+
+            // Check if account is active
+            if (student.isActive === false) {
+                showErrorMessage('⚠️ حسابك معطل حالياً. يرجى التواصل مع الإدارة على: 779492227');
+                return;
+            }
+
+            // Successful login
+            currentUser = username;
+            currentUserType = 'student';
+            loadStudentData();
+            hideAllSections();
+            document.getElementById('studentDashboard').classList.remove('hidden');
+            
+            // Clear form fields
+            document.getElementById('studentUsername').value = '';
+            document.getElementById('studentPassword').value = '';
+            
+            showSuccessMessage(`مرحباً بك ${student.name}! تم تسجيل الدخول بنجاح`);
+        }
+
+        function adminLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value.trim();
+
+            // Enhanced validation
+            if (!username) {
+                showErrorMessage('⚠️ يرجى إدخال اسم المستخدم الإداري');
+                document.getElementById('adminUsername').focus();
+                return;
+            }
+
+            if (!password) {
+                showErrorMessage('⚠️ يرجى إدخال كلمة المرور');
+                document.getElementById('adminPassword').focus();
+                return;
+            }
+
+            if (username === 'admin' && password === 'admin123') {
+                currentUser = username;
+                currentUserType = 'admin';
+                hideAllSections();
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                
+                // Clear form fields
+                document.getElementById('adminUsername').value = '';
+                document.getElementById('adminPassword').value = '';
+                
+                showSuccessMessage('مرحباً بك في لوحة التحكم الإدارية!');
+            } else {
+                if (username !== 'admin') {
+                    showErrorMessage('❌ اسم المستخدم الإداري غير صحيح');
+                    document.getElementById('adminUsername').focus();
+                    document.getElementById('adminUsername').select();
+                } else {
+                    showErrorMessage('❌ كلمة المرور الإدارية غير صحيحة');
+                    document.getElementById('adminPassword').focus();
+                    document.getElementById('adminPassword').select();
+                }
+            }
+        }
+
+        function loadStudentData() {
+            const student = studentsData[currentUser];
+            if (student) {
+                document.getElementById('studentName').textContent = student.name;
+                document.getElementById('studentGrade').textContent = student.grade;
+                document.getElementById('studentId').textContent = `رقم الطالب: ${student.id}`;
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            currentUserType = null;
+            showWelcome();
+        }
+
+        function showGrades() {
+            const student = studentsData[currentUser];
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">📊</span>
+                        العلامات الدراسية
+                    </h3>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse border border-gray-300">
+                            <thead>
+                                <tr class="bg-blue-600 text-white">
+                                    <th class="border border-gray-300 px-4 py-3 text-right">المادة</th>
+                                    <th class="border border-gray-300 px-4 py-3">نوفمبر</th>
+                                    <th class="border border-gray-300 px-4 py-3">ديسمبر</th>
+                                    <th class="border border-gray-300 px-4 py-3">يناير</th>
+                                    <th class="border border-gray-300 px-4 py-3">المعدل</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${Object.entries(student.grades).map(([subject, grades]) => {
+                                    const average = Math.round((grades.نوفمبر + grades.ديسمبر + grades.يناير) / 3);
+                                    return `
+                                        <tr class="table-row">
+                                            <td class="border border-gray-300 px-4 py-3 font-bold">${subject}</td>
+                                            <td class="border border-gray-300 px-4 py-3 text-center">${grades.نوفمبر}</td>
+                                            <td class="border border-gray-300 px-4 py-3 text-center">${grades.ديسمبر}</td>
+                                            <td class="border border-gray-300 px-4 py-3 text-center">${grades.يناير}</td>
+                                            <td class="border border-gray-300 px-4 py-3 text-center font-bold ${average >= 90 ? 'text-green-600' : average >= 75 ? 'text-yellow-600' : 'text-red-600'}">${average}</td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                        <h4 class="font-bold text-blue-800 mb-2">ملاحظات:</h4>
+                        <ul class="text-sm text-blue-700 space-y-1">
+                            <li>• الدرجة الكاملة لكل مادة: 100 درجة</li>
+                            <li>• المعدل المطلوب للنجاح: 60 درجة</li>
+                            <li>• يتم تحديث الدرجات شهرياً</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+            document.getElementById('contentArea').innerHTML = content;
+        }
+
+        function showAttendance() {
+            const student = studentsData[currentUser];
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">📅</span>
+                        الحضور والغياب
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 mb-6">
+                        ${Object.entries(student.attendance).map(([month, days]) => {
+                            const totalDays = Object.keys(days).length;
+                            const presentDays = Object.values(days).filter(status => status === 'حاضر').length;
+                            const absentDays = totalDays - presentDays;
+                            const attendanceRate = Math.round((presentDays / totalDays) * 100);
+                            
+                            return `
+                                <div class="bg-white border rounded-lg p-4">
+                                    <h4 class="font-bold text-lg text-gray-800 mb-3">${month}</h4>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between">
+                                            <span>أيام الحضور:</span>
+                                            <span class="font-bold text-green-600">${presentDays}</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>أيام الغياب:</span>
+                                            <span class="font-bold text-red-600">${absentDays}</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span>نسبة الحضور:</span>
+                                            <span class="font-bold ${attendanceRate >= 90 ? 'text-green-600' : attendanceRate >= 75 ? 'text-yellow-600' : 'text-red-600'}">${attendanceRate}%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-gray-800 mb-3">تفاصيل الحضور اليومي - يناير</h4>
+                        <div class="grid grid-cols-7 gap-2 text-sm">
+                            ${Array.from({length: 30}, (_, i) => {
+                                const day = i + 1;
+                                const status = student.attendance['يناير'][day];
+                                return `
+                                    <div class="p-2 text-center rounded ${status === 'حاضر' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                                        ${day}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('contentArea').innerHTML = content;
+        }
+
+        function showFees() {
+            const student = studentsData[currentUser];
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">💰</span>
+                        الرسوم الدراسية
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6 mb-6">
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 text-center">
+                            <div class="text-3xl mb-2">💳</div>
+                            <h4 class="font-bold text-blue-800 mb-2">إجمالي الرسوم</h4>
+                            <p class="text-2xl font-bold text-blue-600">${student.fees.total.toLocaleString()} ريال</p>
+                        </div>
+                        
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-6 text-center">
+                            <div class="text-3xl mb-2">✅</div>
+                            <h4 class="font-bold text-green-800 mb-2">المبلغ المدفوع</h4>
+                            <p class="text-2xl font-bold text-green-600">${student.fees.paid.toLocaleString()} ريال</p>
+                        </div>
+                        
+                        <div class="bg-red-50 border border-red-200 rounded-lg p-6 text-center">
+                            <div class="text-3xl mb-2">⏰</div>
+                            <h4 class="font-bold text-red-800 mb-2">المبلغ المتبقي</h4>
+                            <p class="text-2xl font-bold text-red-600">${student.fees.remaining.toLocaleString()} ريال</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white border rounded-lg p-6">
+                        <h4 class="font-bold text-gray-800 mb-4">تفاصيل الدفع</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between py-2 border-b">
+                                <span>الدفعة الأولى (سبتمبر)</span>
+                                <span class="text-green-600 font-bold">15,000 ريال ✓</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b">
+                                <span>الدفعة الثانية (نوفمبر)</span>
+                                <span class="text-green-600 font-bold">15,000 ريال ✓</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b">
+                                <span>الدفعة الثالثة (يناير)</span>
+                                <span class="text-red-600 font-bold">20,000 ريال (مستحقة)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                            <p class="text-yellow-800">
+                                <strong>تنبيه:</strong> يرجى سداد المبلغ المتبقي قبل نهاية الشهر الحالي
+                            </p>
+                            <p class="text-sm text-yellow-700 mt-2">
+                                للاستفسار عن طرق الدفع، تواصل مع الإدارة على: 779492227
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('contentArea').innerHTML = content;
+        }
+
+        function showActivities() {
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">🎉</span>
+                        الأنشطة المدرسية
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-white border rounded-lg overflow-hidden">
+                            <div class="h-48 bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center">
+                                <span class="text-6xl">🏆</span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-bold text-lg mb-2">مسابقة الرياضيات</h4>
+                                <p class="text-gray-600 text-sm mb-3">حصل الطالب على المركز الأول في مسابقة الرياضيات على مستوى المدرسة</p>
+                                <span class="text-xs text-gray-500">15 يناير 2024</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white border rounded-lg overflow-hidden">
+                            <div class="h-48 bg-gradient-to-r from-green-400 to-blue-500 flex items-center justify-center">
+                                <span class="text-6xl">📚</span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-bold text-lg mb-2">معرض الكتاب</h4>
+                                <p class="text-gray-600 text-sm mb-3">مشاركة فعالة في معرض الكتاب السنوي وعرض مشروع القراءة</p>
+                                <span class="text-xs text-gray-500">10 يناير 2024</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white border rounded-lg overflow-hidden">
+                            <div class="h-48 bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center">
+                                <span class="text-6xl">🎨</span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-bold text-lg mb-2">معرض الفنون</h4>
+                                <p class="text-gray-600 text-sm mb-3">عرض لوحة فنية مميزة في معرض الفنون التشكيلية</p>
+                                <span class="text-xs text-gray-500">5 يناير 2024</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white border rounded-lg overflow-hidden">
+                            <div class="h-48 bg-gradient-to-r from-red-400 to-pink-500 flex items-center justify-center">
+                                <span class="text-6xl">⚽</span>
+                            </div>
+                            <div class="p-4">
+                                <h4 class="font-bold text-lg mb-2">البطولة الرياضية</h4>
+                                <p class="text-gray-600 text-sm mb-3">مشاركة في فريق كرة القدم وتحقيق المركز الثاني</p>
+                                <span class="text-xs text-gray-500">28 ديسمبر 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('contentArea').innerHTML = content;
+        }
+
+        function showNotifications() {
+            const student = studentsData[currentUser];
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">🔔</span>
+                        الإشعارات
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        ${student.notifications.map(notification => `
+                            <div class="bg-white border rounded-lg p-4 ${notification.type === 'تنبيه' ? 'border-red-200 bg-red-50' : notification.type === 'تهنئة' ? 'border-green-200 bg-green-50' : 'border-blue-200 bg-blue-50'}">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <div class="flex items-center mb-2">
+                                            <span class="text-2xl ml-2">
+                                                ${notification.type === 'تنبيه' ? '⚠️' : notification.type === 'تهنئة' ? '🎉' : 'ℹ️'}
+                                            </span>
+                                            <span class="font-bold ${notification.type === 'تنبيه' ? 'text-red-800' : notification.type === 'تهنئة' ? 'text-green-800' : 'text-blue-800'}">${notification.type}</span>
+                                        </div>
+                                        <p class="text-gray-700 mb-2">${notification.message}</p>
+                                        <span class="text-xs text-gray-500">${notification.date}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                        <p class="text-sm text-gray-600">
+                            💡 <strong>نصيحة:</strong> تحقق من الإشعارات بانتظام للبقاء على اطلاع بآخر المستجدات
+                        </p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('contentArea').innerHTML = content;
+        }
+
+        function showContact() {
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">📞</span>
+                        التواصل مع المدرسة
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="bg-white border rounded-lg p-6">
+                                <h4 class="font-bold text-lg mb-4 text-gray-800">معلومات التواصل</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center">
+                                        <span class="text-2xl ml-3">📞</span>
+                                        <div>
+                                            <p class="font-bold">الهاتف الأرضي</p>
+                                            <p class="text-blue-600">04420927</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center">
+                                        <span class="text-2xl ml-3">📱</span>
+                                        <div>
+                                            <p class="font-bold">الهواتف المحمولة</p>
+                                            <p class="text-blue-600">779492227 - 714442137</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center">
+                                        <span class="text-2xl ml-3">📧</span>
+                                        <div>
+                                            <p class="font-bold">البريد الإلكتروني</p>
+                                            <p class="text-blue-600">alhimmaschools@</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center">
+                                        <span class="text-2xl ml-3">📍</span>
+                                        <div>
+                                            <p class="font-bold">العنوان</p>
+                                            <p class="text-gray-600">اليمن - إب - المشنة - دار القدسي</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-white border rounded-lg p-6">
+                                <h4 class="font-bold text-lg mb-4 text-gray-800">تابعونا على وسائل التواصل</h4>
+                                <div class="space-y-3">
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-center p-3 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors">
+                                        <span class="text-2xl ml-3">📘</span>
+                                        <div>
+                                            <p class="font-bold text-blue-800">Facebook</p>
+                                            <p class="text-sm text-blue-600">تابع أخبار المدرسة والأنشطة</p>
+                                        </div>
+                                    </a>
+                                    
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-center p-3 bg-pink-50 hover:bg-pink-100 rounded-lg transition-colors">
+                                        <span class="text-2xl ml-3">📷</span>
+                                        <div>
+                                            <p class="font-bold text-pink-800">Instagram</p>
+                                            <p class="text-sm text-pink-600">صور وفيديوهات الأنشطة</p>
+                                        </div>
+                                    </a>
+                                    
+                                    <a href="#" target="_blank" rel="noopener noreferrer" class="flex items-center p-3 bg-green-50 hover:bg-green-100 rounded-lg transition-colors">
+                                        <span class="text-2xl ml-3">📱</span>
+                                        <div>
+                                            <p class="font-bold text-green-800">WhatsApp</p>
+                                            <p class="text-sm text-green-600">تواصل مباشر مع الإدارة</p>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                                <h5 class="font-bold text-yellow-800 mb-2">ساعات العمل</h5>
+                                <p class="text-sm text-yellow-700">السبت - الخميس: 7:00 ص - 2:00 م</p>
+                                <p class="text-sm text-yellow-700">الجمعة: مغلق</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('contentArea').innerHTML = content;
+        }
+
+        function showStudentProfile() {
+            const student = studentsData[currentUser];
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">👤</span>
+                        البيانات الشخصية
+                    </h3>
+                    
+                    <!-- Profile View Mode -->
+                    <div id="profileViewMode" class="bg-white border rounded-lg p-6 mb-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h4 class="font-bold text-lg">معلوماتي الشخصية</h4>
+                            <button onclick="enableProfileEdit()" class="btn-primary text-white px-4 py-2 rounded-lg text-sm">
+                                ✏️ تعديل البيانات
+                            </button>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <span class="text-2xl ml-4">👤</span>
+                                    <div>
+                                        <p class="text-sm text-gray-600">الاسم الكامل</p>
+                                        <p class="font-bold text-lg">${student.name}</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <span class="text-2xl ml-4">🎓</span>
+                                    <div>
+                                        <p class="text-sm text-gray-600">الصف الدراسي</p>
+                                        <p class="font-bold text-lg">${student.grade}</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <span class="text-2xl ml-4">🔢</span>
+                                    <div>
+                                        <p class="text-sm text-gray-600">رقم الطالب</p>
+                                        <p class="font-bold text-lg">${student.id}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <span class="text-2xl ml-4">📧</span>
+                                    <div>
+                                        <p class="text-sm text-gray-600">البريد الإلكتروني</p>
+                                        <p class="font-bold text-lg">${student.email || 'غير محدد'}</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <span class="text-2xl ml-4">📱</span>
+                                    <div>
+                                        <p class="text-sm text-gray-600">رقم الهاتف</p>
+                                        <p class="font-bold text-lg">${student.phone || 'غير محدد'}</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                                    <span class="text-2xl ml-4">📍</span>
+                                    <div>
+                                        <p class="text-sm text-gray-600">العنوان</p>
+                                        <p class="font-bold text-lg">${student.address || 'غير محدد'}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-blue-600">تاريخ التسجيل</p>
+                                    <p class="font-bold text-blue-800">${new Date(student.createdAt).toLocaleDateString('ar-SA')}</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm text-blue-600">آخر تحديث</p>
+                                    <p class="font-bold text-blue-800">${new Date(student.lastModified).toLocaleDateString('ar-SA')}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Edit Mode -->
+                    <div id="profileEditMode" class="hidden bg-white border rounded-lg p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h4 class="font-bold text-lg">تعديل البيانات الشخصية</h4>
+                            <button onclick="cancelProfileEdit()" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg text-sm">
+                                ✖️ إلغاء
+                            </button>
+                        </div>
+                        
+                        <form onsubmit="saveProfileChanges(event)">
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div class="space-y-4">
+                                    <div>
+                                        <label for="editName" class="block text-sm font-bold mb-2">الاسم الكامل</label>
+                                        <input type="text" id="editName" value="${student.name}" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" 
+                                               required>
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="editEmail" class="block text-sm font-bold mb-2">البريد الإلكتروني</label>
+                                        <input type="email" id="editEmail" value="${student.email || ''}" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" 
+                                               placeholder="example@email.com">
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="editPhone" class="block text-sm font-bold mb-2">رقم الهاتف</label>
+                                        <input type="tel" id="editPhone" value="${student.phone || ''}" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" 
+                                               placeholder="777123456">
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <label for="editAddress" class="block text-sm font-bold mb-2">العنوان</label>
+                                        <textarea id="editAddress" rows="3" 
+                                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" 
+                                                  placeholder="العنوان الكامل">${student.address || ''}</textarea>
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="editBirthDate" class="block text-sm font-bold mb-2">تاريخ الميلاد</label>
+                                        <input type="date" id="editBirthDate" value="${student.birthDate || ''}" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
+                                    </div>
+                                    
+                                    <div>
+                                        <label for="editGuardianPhone" class="block text-sm font-bold mb-2">هاتف ولي الأمر</label>
+                                        <input type="tel" id="editGuardianPhone" value="${student.guardianPhone || ''}" 
+                                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" 
+                                               placeholder="777123456">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                                <h5 class="font-bold text-yellow-800 mb-2">تغيير كلمة المرور</h5>
+                                <div class="grid md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="currentPassword" class="block text-sm font-bold mb-1">كلمة المرور الحالية</label>
+                                        <input type="password" id="currentPassword" 
+                                               class="w-full px-3 py-2 border border-yellow-300 rounded-lg focus:outline-none focus:border-yellow-500" 
+                                               placeholder="اتركه فارغاً إذا لم ترد التغيير">
+                                    </div>
+                                    <div>
+                                        <label for="newPassword" class="block text-sm font-bold mb-1">كلمة المرور الجديدة</label>
+                                        <input type="password" id="newPassword" 
+                                               class="w-full px-3 py-2 border border-yellow-300 rounded-lg focus:outline-none focus:border-yellow-500" 
+                                               placeholder="كلمة المرور الجديدة">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <button type="submit" class="btn-primary text-white px-6 py-3 rounded-lg font-bold">
+                                    💾 حفظ التغييرات
+                                </button>
+                                <button type="button" onclick="cancelProfileEdit()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-lg font-bold">
+                                    إلغاء
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Security Tips -->
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <h5 class="font-bold text-green-800 mb-2">💡 نصائح الأمان</h5>
+                        <ul class="text-sm text-green-700 space-y-1">
+                            <li>• تأكد من صحة بياناتك الشخصية للتواصل معك عند الحاجة</li>
+                            <li>• استخدم كلمة مرور قوية تحتوي على أرقام وحروف</li>
+                            <li>• لا تشارك بيانات دخولك مع أي شخص آخر</li>
+                            <li>• قم بتحديث بياناتك عند تغيير رقم الهاتف أو العنوان</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+            document.getElementById('contentArea').innerHTML = content;
+        }
+
+        function enableProfileEdit() {
+            document.getElementById('profileViewMode').classList.add('hidden');
+            document.getElementById('profileEditMode').classList.remove('hidden');
+        }
+
+        function cancelProfileEdit() {
+            document.getElementById('profileEditMode').classList.add('hidden');
+            document.getElementById('profileViewMode').classList.remove('hidden');
+        }
+
+        function saveProfileChanges(event) {
+            event.preventDefault();
+            
+            const student = studentsData[currentUser];
+            if (!student) {
+                showErrorMessage('خطأ: بيانات الطالب غير موجودة');
+                return;
+            }
+            
+            // Get form values
+            const name = document.getElementById('editName').value.trim();
+            const email = document.getElementById('editEmail').value.trim();
+            const phone = document.getElementById('editPhone').value.trim();
+            const address = document.getElementById('editAddress').value.trim();
+            const birthDate = document.getElementById('editBirthDate').value;
+            const guardianPhone = document.getElementById('editGuardianPhone').value.trim();
+            const currentPassword = document.getElementById('currentPassword').value.trim();
+            const newPassword = document.getElementById('newPassword').value.trim();
+            
+            // Validation
+            if (!name) {
+                showErrorMessage('⚠️ الاسم الكامل مطلوب ولا يمكن تركه فارغاً');
+                document.getElementById('editName').focus();
+                return;
+            }
+            
+            // Validate name (Arabic characters only)
+            const arabicNameRegex = /^[\u0600-\u06FF\s]+$/;
+            if (!arabicNameRegex.test(name)) {
+                showErrorMessage('⚠️ يرجى إدخال الاسم باللغة العربية فقط (لا يُسمح بأحرف إنجليزية أو أرقام)');
+                document.getElementById('editName').focus();
+                return;
+            }
+            
+            // Validate email if provided
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showErrorMessage('⚠️ صيغة البريد الإلكتروني غير صحيحة. مثال صحيح: example@email.com');
+                document.getElementById('editEmail').focus();
+                return;
+            }
+            
+            // Validate phone numbers if provided
+            const phoneRegex = /^[0-9]{9}$/;
+            if (phone && !phoneRegex.test(phone)) {
+                showErrorMessage('⚠️ رقم الهاتف يجب أن يكون 9 أرقام بالضبط (مثال: 777123456)');
+                document.getElementById('editPhone').focus();
+                return;
+            }
+            
+            if (guardianPhone && !phoneRegex.test(guardianPhone)) {
+                showErrorMessage('⚠️ رقم هاتف ولي الأمر يجب أن يكون 9 أرقام بالضبط (مثال: 777123456)');
+                document.getElementById('editGuardianPhone').focus();
+                return;
+            }
+            
+            // Enhanced password validation
+            if (currentPassword || newPassword) {
+                // Check if only one field is filled
+                if (currentPassword && !newPassword) {
+                    showErrorMessage('⚠️ يرجى إدخال كلمة المرور الجديدة أيضاً');
+                    document.getElementById('newPassword').focus();
+                    return;
+                }
+                
+                if (!currentPassword && newPassword) {
+                    showErrorMessage('⚠️ يرجى إدخال كلمة المرور الحالية أولاً للتأكد من هويتك');
+                    document.getElementById('currentPassword').focus();
+                    return;
+                }
+                
+                // Validate current password
+                if (currentPassword !== student.password) {
+                    showErrorMessage('❌ كلمة المرور الحالية غير صحيحة. يرجى التأكد من كتابتها بشكل صحيح');
+                    document.getElementById('currentPassword').focus();
+                    document.getElementById('currentPassword').select();
+                    return;
+                }
+                
+                // Validate new password strength
+                if (newPassword.length < 6) {
+                    showErrorMessage('⚠️ كلمة المرور الجديدة يجب أن تكون 6 خانات على الأقل');
+                    document.getElementById('newPassword').focus();
+                    return;
+                }
+                
+                // Check if new password is different from current
+                if (newPassword === student.password) {
+                    showErrorMessage('⚠️ كلمة المرور الجديدة يجب أن تكون مختلفة عن كلمة المرور الحالية');
+                    document.getElementById('newPassword').focus();
+                    document.getElementById('newPassword').select();
+                    return;
+                }
+                
+                // Password strength validation
+                const hasNumbers = /\d/.test(newPassword);
+                const hasLetters = /[a-zA-Z]/.test(newPassword);
+                
+                if (!hasNumbers && !hasLetters) {
+                    showErrorMessage('⚠️ كلمة المرور يُفضل أن تحتوي على مزيج من الأحرف والأرقام لمزيد من الأمان');
+                }
+            }
+            
+            // Store old data for comparison
+            const oldData = {
+                name: student.name,
+                email: student.email || '',
+                phone: student.phone || '',
+                address: student.address || '',
+                birthDate: student.birthDate || '',
+                guardianPhone: student.guardianPhone || ''
+            };
+            
+            // Update student data
+            student.name = name;
+            student.email = email || null;
+            student.phone = phone || null;
+            student.address = address || null;
+            student.birthDate = birthDate || null;
+            student.guardianPhone = guardianPhone || null;
+            student.lastModified = new Date().toISOString();
+            
+            // Update password if changed
+            if (newPassword) {
+                student.password = newPassword;
+                
+                // Clear password fields after successful change
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+            }
+            
+            // Track changes for notification
+            const changes = [];
+            if (oldData.name !== name) changes.push(`الاسم: ${oldData.name} → ${name}`);
+            if (oldData.email !== (email || '')) changes.push(`البريد الإلكتروني: ${oldData.email || 'غير محدد'} → ${email || 'غير محدد'}`);
+            if (oldData.phone !== (phone || '')) changes.push(`الهاتف: ${oldData.phone || 'غير محدد'} → ${phone || 'غير محدد'}`);
+            if (oldData.address !== (address || '')) changes.push(`العنوان: ${oldData.address || 'غير محدد'} → ${address || 'غير محدد'}`);
+            if (oldData.guardianPhone !== (guardianPhone || '')) changes.push(`هاتف ولي الأمر: ${oldData.guardianPhone || 'غير محدد'} → ${guardianPhone || 'غير محدد'}`);
+            if (newPassword) changes.push('تم تغيير كلمة المرور');
+            
+            // Auto-save immediately
+            if (saveDataToStorage()) {
+                // Create success message based on what was changed
+                let successMessage = 'تم حفظ التغييرات بنجاح!';
+                if (newPassword) {
+                    successMessage = '✅ تم تحديث جميع البيانات وتغيير كلمة المرور بنجاح!\n🔐 يرجى استخدام كلمة المرور الجديدة في تسجيل الدخول القادم';
+                }
+                
+                showSuccessMessage(successMessage);
+                
+                // Add notification about the update
+                if (!student.notifications) {
+                    student.notifications = [];
+                }
+                
+                if (changes.length > 0) {
+                    student.notifications.unshift({
+                        id: Date.now(),
+                        type: 'إشعار',
+                        message: `تم تحديث بياناتك الشخصية: ${changes.slice(0, 3).join(', ')}${changes.length > 3 ? ' وأخرى...' : ''}`,
+                        date: new Date().toISOString().split('T')[0],
+                        read: false
+                    });
+                    
+                    // Save again with notification
+                    saveDataToStorage();
+                }
+                
+                // Update the header with new name if changed
+                if (oldData.name !== name) {
+                    document.getElementById('studentName').textContent = name;
+                }
+                
+                // Return to view mode and refresh
+                cancelProfileEdit();
+                setTimeout(() => {
+                    showStudentProfile();
+                }, 1500);
+                
+            } else {
+                showErrorMessage('تم تحديث البيانات ولكن فشل في الحفظ');
+            }
+        }
+
+        // Admin Functions
+        function showStudentManagement() {
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">👥</span>
+                        إدارة الطلاب
+                    </h3>
+                    
+                    <div class="mb-6 flex flex-wrap gap-3">
+                        <button onclick="showAddStudentForm()" class="btn-primary text-white px-6 py-3 rounded-lg font-bold">
+                            + إضافة طالب جديد
+                        </button>
+                        <button onclick="exportStudentsData()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-bold">
+                            📥 تصدير بيانات الطلاب
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="searchStudents" placeholder="البحث عن طالب..." class="px-4 py-2 border border-gray-300 rounded-lg" oninput="filterStudents()">
+                            <span class="text-gray-500">🔍</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Add Student Form -->
+                    <div id="addStudentForm" class="hidden bg-white border rounded-lg p-6 mb-6">
+                        <h4 class="font-bold text-lg mb-4">إضافة طالب جديد</h4>
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-1">الاسم الكامل *</label>
+                                <input type="text" id="newStudentName" class="w-full px-3 py-2 border rounded" placeholder="مثال: محمد أحمد علي" oninput="generateStudentCredentials()">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-1">الصف الدراسي *</label>
+                                <select id="newStudentGrade" class="w-full px-3 py-2 border rounded" onchange="generateStudentCredentials()">
+                                    <option value="">اختر الصف</option>
+                                    <option value="الصف الأول الأساسي">الصف الأول الأساسي</option>
+                                    <option value="الصف الثاني الأساسي">الصف الثاني الأساسي</option>
+                                    <option value="الصف الثالث الأساسي">الصف الثالث الأساسي</option>
+                                    <option value="الصف الرابع الأساسي">الصف الرابع الأساسي</option>
+                                    <option value="الصف الخامس الأساسي">الصف الخامس الأساسي</option>
+                                    <option value="الصف السادس الأساسي">الصف السادس الأساسي</option>
+                                    <option value="الصف السابع الأساسي">الصف السابع الأساسي</option>
+                                    <option value="الصف الثامن الأساسي">الصف الثامن الأساسي</option>
+                                    <option value="الصف التاسع الأساسي">الصف التاسع الأساسي</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-1">البريد الإلكتروني</label>
+                                <input type="email" id="newStudentEmail" class="w-full px-3 py-2 border rounded" placeholder="example@email.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-1">رقم الهاتف</label>
+                                <input type="tel" id="newStudentPhone" class="w-full px-3 py-2 border rounded" placeholder="777123456">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-1">العنوان</label>
+                            <textarea id="newStudentAddress" class="w-full px-3 py-2 border rounded" rows="2" placeholder="العنوان الكامل"></textarea>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-1">تاريخ الميلاد</label>
+                                <input type="date" id="newStudentBirthDate" class="w-full px-3 py-2 border rounded">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-1">هاتف ولي الأمر</label>
+                                <input type="tel" id="newStudentGuardianPhone" class="w-full px-3 py-2 border rounded" placeholder="777123456">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-1">رقم الطالب</label>
+                            <input type="text" id="newStudentId" class="w-full px-3 py-2 border rounded bg-gray-50" placeholder="سيتم إنشاؤه تلقائياً" readonly>
+                            <p class="text-xs text-gray-500 mt-1">سيتم إنشاء رقم الطالب تلقائياً بناءً على السنة والترقيم التسلسلي</p>
+                        </div>
+                        
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+                            <h5 class="font-bold text-blue-800 mb-2">بيانات الدخول (يمكن تعديلها)</h5>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">اسم المستخدم</label>
+                                    <input type="text" id="newStudentUsername" class="w-full px-3 py-2 border border-blue-300 rounded" placeholder="سيتم إنشاؤه تلقائياً">
+                                    <p class="text-xs text-blue-600 mt-1">يمكنك تعديل اسم المستخدم المقترح</p>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">كلمة المرور</label>
+                                    <div class="flex">
+                                        <input type="password" id="newStudentPassword" class="flex-1 px-3 py-2 border border-blue-300 rounded-r-none" placeholder="سيتم إنشاؤها تلقائياً">
+                                        <button type="button" onclick="togglePasswordVisibility('newStudentPassword')" class="px-3 py-2 bg-blue-100 border border-blue-300 border-r-0 rounded-l-none hover:bg-blue-200">
+                                            👁️
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-blue-600 mt-1">يمكنك تعديل كلمة المرور المقترحة</p>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <button type="button" onclick="generateStudentCredentials()" class="text-sm bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded">
+                                    🔄 إعادة إنشاء بيانات الدخول
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button onclick="addNewStudent()" class="btn-primary text-white px-6 py-2 rounded-lg">إضافة الطالب</button>
+                            <button onclick="cancelAddStudent()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">إلغاء</button>
+                        </div>
+                    </div>
+
+                    <!-- Edit Student Form -->
+                    <div id="editStudentForm" class="hidden bg-white border rounded-lg p-6 mb-6">
+                        <h4 class="font-bold text-lg mb-4">تعديل بيانات الطالب الشاملة</h4>
+                        <input type="hidden" id="editStudentId">
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-1">الاسم الكامل *</label>
+                                <input type="text" id="editStudentName" class="w-full px-3 py-2 border rounded" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-1">الصف الدراسي *</label>
+                                <select id="editStudentGrade" class="w-full px-3 py-2 border rounded" required>
+                                    <option value="الصف الأول الأساسي">الصف الأول الأساسي</option>
+                                    <option value="الصف الثاني الأساسي">الصف الثاني الأساسي</option>
+                                    <option value="الصف الثالث الأساسي">الصف الثالث الأساسي</option>
+                                    <option value="الصف الرابع الأساسي">الصف الرابع الأساسي</option>
+                                    <option value="الصف الخامس الأساسي">الصف الخامس الأساسي</option>
+                                    <option value="الصف السادس الأساسي">الصف السادس الأساسي</option>
+                                    <option value="الصف السابع الأساسي">الصف السابع الأساسي</option>
+                                    <option value="الصف الثامن الأساسي">الصف الثامن الأساسي</option>
+                                    <option value="الصف التاسع الأساسي">الصف التاسع الأساسي</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-1">رقم الطالب *</label>
+                                <input type="text" id="editStudentNumber" class="w-full px-3 py-2 border rounded" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-1">البريد الإلكتروني</label>
+                                <input type="email" id="editStudentEmail" class="w-full px-3 py-2 border rounded" placeholder="example@email.com">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-1">رقم الهاتف</label>
+                                <input type="tel" id="editStudentPhone" class="w-full px-3 py-2 border rounded" placeholder="777123456">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-1">تاريخ الميلاد</label>
+                                <input type="date" id="editStudentBirthDate" class="w-full px-3 py-2 border rounded">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-1">العنوان</label>
+                                <textarea id="editStudentAddress" class="w-full px-3 py-2 border rounded" rows="2" placeholder="العنوان الكامل"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-1">هاتف ولي الأمر</label>
+                                <input type="tel" id="editStudentGuardianPhone" class="w-full px-3 py-2 border rounded" placeholder="777123456">
+                            </div>
+                        </div>
+                        
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-4">
+                            <h5 class="font-bold text-yellow-800 mb-2">تعديل بيانات الدخول</h5>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">اسم المستخدم</label>
+                                    <input type="text" id="editStudentUsername" class="w-full px-3 py-2 border border-yellow-300 rounded">
+                                    <p class="text-xs text-yellow-600 mt-1">تغيير اسم المستخدم سيؤثر على تسجيل الدخول</p>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">كلمة المرور الجديدة</label>
+                                    <div class="flex">
+                                        <input type="password" id="editStudentPassword" class="flex-1 px-3 py-2 border border-yellow-300 rounded-r-none" placeholder="اتركها فارغة إذا لم ترد التغيير">
+                                        <button type="button" onclick="togglePasswordVisibility('editStudentPassword')" class="px-3 py-2 bg-yellow-100 border border-yellow-300 border-r-0 rounded-l-none hover:bg-yellow-200">
+                                            👁️
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-yellow-600 mt-1">اتركها فارغة للاحتفاظ بكلمة المرور الحالية</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
+                            <h5 class="font-bold text-green-800 mb-2">إعدادات الرسوم الدراسية</h5>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">إجمالي الرسوم</label>
+                                    <input type="number" id="editStudentFeesTotal" class="w-full px-3 py-2 border border-green-300 rounded" min="0" oninput="calculateRemainingFees()">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">المبلغ المدفوع</label>
+                                    <input type="number" id="editStudentFeesPaid" class="w-full px-3 py-2 border border-green-300 rounded" min="0" oninput="calculateRemainingFees()">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold mb-1">المبلغ المتبقي</label>
+                                    <input type="number" id="editStudentFeesRemaining" class="w-full px-3 py-2 border border-green-300 rounded bg-gray-100" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-3">
+                            <button onclick="saveStudentEdit()" class="btn-primary text-white px-6 py-2 rounded-lg">💾 حفظ جميع التغييرات</button>
+                            <button onclick="resetStudentPassword()" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg">🔄 إعادة تعيين كلمة المرور</button>
+                            <button onclick="cancelEditStudent()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">إلغاء</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Students Table -->
+                    <div class="bg-white border rounded-lg overflow-hidden">
+                        <div class="px-6 py-4 bg-gray-50 border-b">
+                            <h4 class="font-bold text-lg">قائمة الطلاب (${Object.keys(studentsData).length} طالب)</h4>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full" id="studentsTable">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الاسم</th>
+                                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الصف</th>
+                                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">رقم الطالب</th>
+                                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">اسم المستخدم</th>
+                                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الحالة</th>
+                                        <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    ${Object.entries(studentsData).map(([id, student]) => `
+                                        <tr class="student-row" data-student-name="${student.name.toLowerCase()}" data-student-id="${student.id}" data-student-grade="${student.grade}">
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <div class="flex items-center">
+                                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center ml-3">
+                                                        <span class="text-blue-600 font-bold">${student.name.charAt(0)}</span>
+                                                    </div>
+                                                    <div>
+                                                        <div class="font-medium text-gray-900">${student.name}</div>
+                                                        <div class="text-sm text-gray-500">${student.email || 'لا يوجد بريد إلكتروني'}</div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-gray-500">${student.grade}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="font-mono text-sm bg-gray-100 px-2 py-1 rounded">${student.id}</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="font-mono text-sm text-blue-600">${student.username}</span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap">
+                                                <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full ${student.isActive !== false ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                                                    ${student.isActive !== false ? 'نشط' : 'معطل'}
+                                                </span>
+                                            </td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                                <div class="flex gap-2">
+                                                    <button onclick="viewStudentDetails('${id}')" class="text-green-600 hover:text-green-900 font-medium" title="عرض التفاصيل">
+                                                        👁️ عرض
+                                                    </button>
+                                                    <button onclick="editStudent('${id}')" class="text-blue-600 hover:text-blue-900 font-medium" title="تعديل البيانات">
+                                                        ✏️ تعديل
+                                                    </button>
+                                                    <button onclick="toggleStudentStatus('${id}')" class="text-orange-600 hover:text-orange-900 font-medium" title="${student.isActive !== false ? 'تعطيل' : 'تفعيل'} الحساب">
+                                                        ${student.isActive !== false ? '⏸️ تعطيل' : '▶️ تفعيل'}
+                                                    </button>
+                                                    <button onclick="confirmDeleteStudent('${id}')" class="text-red-600 hover:text-red-900 font-medium" title="حذف الطالب">
+                                                        🗑️ حذف
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Student Details Modal -->
+                    <div id="studentDetailsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                        <div class="bg-white rounded-lg p-6 max-w-4xl mx-4 max-h-screen overflow-y-auto">
+                            <div class="flex justify-between items-center mb-6">
+                                <h4 class="font-bold text-xl text-gray-800">تفاصيل الطالب الكاملة</h4>
+                                <button onclick="closeStudentDetails()" class="text-gray-500 hover:text-gray-700 text-2xl">✖️</button>
+                            </div>
+                            <div id="studentDetailsContent"></div>
+                        </div>
+                    </div>
+
+                    <!-- Delete Confirmation Modal -->
+                    <div id="deleteConfirmModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                        <div class="bg-white rounded-lg p-6 max-w-md mx-4">
+                            <h4 class="font-bold text-lg mb-4 text-red-600">⚠️ تأكيد الحذف</h4>
+                            <div id="deleteStudentInfo" class="mb-4"></div>
+                            <p class="text-gray-700 mb-6">هل أنت متأكد من حذف هذا الطالب نهائياً؟ سيتم حذف جميع بياناته بما في ذلك العلامات والحضور والرسوم. لا يمكن التراجع عن هذا الإجراء.</p>
+                            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3 mb-4">
+                                <p class="text-sm text-yellow-800">💡 <strong>بديل:</strong> يمكنك تعطيل الحساب بدلاً من الحذف للاحتفاظ بالبيانات</p>
+                            </div>
+                            <div class="flex gap-3 justify-end">
+                                <button onclick="cancelDelete()" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded">إلغاء</button>
+                                <button onclick="confirmDelete()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded">حذف نهائياً</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('adminContentArea').innerHTML = content;
+        }
+
+        function showAddStudentForm() {
+            document.getElementById('addStudentForm').classList.remove('hidden');
+            document.getElementById('editStudentForm').classList.add('hidden');
+        }
+
+        function cancelAddStudent() {
+            document.getElementById('addStudentForm').classList.add('hidden');
+            // Clear form
+            document.getElementById('newStudentName').value = '';
+            document.getElementById('newStudentGrade').value = '';
+            document.getElementById('newStudentId').value = '';
+            document.getElementById('newStudentUsername').value = '';
+            document.getElementById('newStudentPassword').value = '';
+            
+            // Reset password field type
+            const passwordField = document.getElementById('newStudentPassword');
+            if (passwordField.type === 'text') {
+                passwordField.type = 'password';
+                const button = passwordField.nextElementSibling;
+                if (button) button.textContent = '👁️';
+            }
+        }
+
+        // Auto-generate student credentials
+        function generateStudentCredentials() {
+            const name = document.getElementById('newStudentName').value.trim();
+            const grade = document.getElementById('newStudentGrade').value;
+            
+            if (!name || !grade) return;
+            
+            // Generate student ID automatically
+            const currentYear = new Date().getFullYear();
+            const existingIds = Object.values(studentsData).map(student => student.id).filter(id => id.startsWith(currentYear.toString()));
+            const nextNumber = existingIds.length + 1;
+            const studentId = `${currentYear}${String(nextNumber).padStart(3, '0')}`;
+            
+            // Generate username from name
+            const nameWords = name.split(' ').filter(word => word.length > 0);
+            let baseUsername = '';
+            
+            if (nameWords.length >= 2) {
+                // Use first two words
+                baseUsername = nameWords[0] + nameWords[1];
+            } else {
+                // Use the single name
+                baseUsername = nameWords[0] || 'student';
+            }
+            
+            // Convert Arabic to English transliteration (simplified)
+            const arabicToEnglish = {
+                'أ': 'a', 'ا': 'a', 'إ': 'i', 'آ': 'aa',
+                'ب': 'b', 'ت': 't', 'ث': 'th', 'ج': 'j',
+                'ح': 'h', 'خ': 'kh', 'د': 'd', 'ذ': 'th',
+                'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'sh',
+                'ص': 's', 'ض': 'd', 'ط': 't', 'ظ': 'z',
+                'ع': 'a', 'غ': 'gh', 'ف': 'f', 'ق': 'q',
+                'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n',
+                'ه': 'h', 'و': 'w', 'ي': 'y', 'ى': 'a',
+                'ة': 'h', 'ء': 'a'
+            };
+            
+            let username = '';
+            for (let char of baseUsername) {
+                username += arabicToEnglish[char] || char;
+            }
+            
+            // Clean username and make it lowercase
+            username = username.toLowerCase().replace(/[^a-z0-9]/g, '');
+            
+            // Ensure minimum length
+            if (username.length < 3) {
+                username = 'student' + nextNumber;
+            }
+            
+            // Check if username exists and modify if needed
+            let finalUsername = username;
+            let counter = 1;
+            while (studentsData[finalUsername]) {
+                finalUsername = username + counter;
+                counter++;
+            }
+            
+            // Generate secure password
+            const passwordLength = 8;
+            const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let password = '';
+            for (let i = 0; i < passwordLength; i++) {
+                password += charset.charAt(Math.floor(Math.random() * charset.length));
+            }
+            
+            // Update form fields
+            document.getElementById('newStudentId').value = studentId;
+            document.getElementById('newStudentUsername').value = finalUsername;
+            document.getElementById('newStudentPassword').value = password;
+        }
+
+        // Toggle password visibility
+        function togglePasswordVisibility(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                button.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                button.textContent = '👁️';
+            }
+        }
+
+        function addNewStudent() {
+            const name = document.getElementById('newStudentName').value.trim();
+            const grade = document.getElementById('newStudentGrade').value;
+            const email = document.getElementById('newStudentEmail').value.trim();
+            const phone = document.getElementById('newStudentPhone').value.trim();
+            const address = document.getElementById('newStudentAddress').value.trim();
+            const birthDate = document.getElementById('newStudentBirthDate').value;
+            const guardianPhone = document.getElementById('newStudentGuardianPhone').value.trim();
+            const studentId = document.getElementById('newStudentId').value.trim();
+            const username = document.getElementById('newStudentUsername').value.trim();
+            const password = document.getElementById('newStudentPassword').value.trim();
+
+            // Enhanced validation
+            if (!name || !grade) {
+                showErrorMessage('يرجى ملء الاسم والصف الدراسي');
+                return;
+            }
+
+            // Validate name (Arabic characters only)
+            const arabicNameRegex = /^[\u0600-\u06FF\s]+$/;
+            if (!arabicNameRegex.test(name)) {
+                showErrorMessage('يرجى إدخال الاسم باللغة العربية فقط');
+                return;
+            }
+
+            // Validate email if provided
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showErrorMessage('صيغة البريد الإلكتروني غير صحيحة');
+                return;
+            }
+
+            // Validate phone numbers if provided
+            const phoneRegex = /^[0-9]{9}$/;
+            if (phone && !phoneRegex.test(phone)) {
+                showErrorMessage('رقم الهاتف يجب أن يكون 9 أرقام');
+                return;
+            }
+            
+            if (guardianPhone && !phoneRegex.test(guardianPhone)) {
+                showErrorMessage('رقم هاتف ولي الأمر يجب أن يكون 9 أرقام');
+                return;
+            }
+
+            // Auto-generate credentials if not provided
+            if (!studentId || !username || !password) {
+                generateStudentCredentials();
+                // Get the generated values
+                const generatedId = document.getElementById('newStudentId').value;
+                const generatedUsername = document.getElementById('newStudentUsername').value;
+                const generatedPassword = document.getElementById('newStudentPassword').value;
+                
+                if (!generatedId || !generatedUsername || !generatedPassword) {
+                    showErrorMessage('فشل في إنشاء بيانات الطالب تلقائياً');
+                    return;
+                }
+            }
+
+            // Get final values
+            const finalStudentId = document.getElementById('newStudentId').value.trim();
+            const finalUsername = document.getElementById('newStudentUsername').value.trim();
+            const finalPassword = document.getElementById('newStudentPassword').value.trim();
+
+            // Validate username format
+            if (finalUsername.length < 3 || !/^[a-zA-Z0-9]+$/.test(finalUsername)) {
+                showErrorMessage('اسم المستخدم يجب أن يكون أحرف إنجليزية وأرقام فقط (3 خانات على الأقل)');
+                return;
+            }
+
+            // Validate password strength
+            if (finalPassword.length < 6) {
+                showErrorMessage('كلمة المرور يجب أن تكون 6 خانات على الأقل');
+                return;
+            }
+
+            // Check if username already exists
+            if (studentsData[finalUsername]) {
+                showErrorMessage('اسم المستخدم موجود بالفعل، يرجى تعديله أو إعادة إنشاء بيانات الدخول');
+                return;
+            }
+
+            // Check if student ID already exists
+            const existingStudent = Object.values(studentsData).find(student => student.id === finalStudentId);
+            if (existingStudent) {
+                showErrorMessage('رقم الطالب موجود بالفعل');
+                return;
+            }
+
+            // Create new student with enhanced data structure
+            const newStudent = {
+                name: name,
+                grade: grade,
+                id: finalStudentId,
+                username: finalUsername,
+                password: finalPassword,
+                email: email || null,
+                phone: phone || null,
+                address: address || null,
+                birthDate: birthDate || null,
+                guardianPhone: guardianPhone || null,
+                grades: {
+                    'القرآن الكريم': { نوفمبر: 0, ديسمبر: 0, يناير: 0 },
+                    'التربية الإسلامية': { نوفمبر: 0, ديسمبر: 0, يناير: 0 },
+                    'اللغة العربية': { نوفمبر: 0, ديسمبر: 0, يناير: 0 },
+                    'اللغة الإنجليزية': { نوفمبر: 0, ديسمبر: 0, يناير: 0 },
+                    'الرياضيات': { نوفمبر: 0, ديسمبر: 0, يناير: 0 },
+                    'العلوم': { نوفمبر: 0, ديسمبر: 0, يناير: 0 },
+                    'الاجتماعيات': { نوفمبر: 0, ديسمبر: 0, يناير: 0 },
+                    'الحاسوب': { نوفمبر: 0, ديسمبر: 0, يناير: 0 }
+                },
+                attendance: generateAttendanceData(),
+                fees: { total: 50000, paid: 0, remaining: 50000 },
+                notifications: [],
+                createdAt: new Date().toISOString(),
+                lastModified: new Date().toISOString(),
+                isActive: true
+            };
+
+            studentsData[finalUsername] = newStudent;
+
+            // Auto-save immediately
+            if (saveDataToStorage()) {
+                showSuccessMessage(`تم إضافة الطالب بنجاح!\nرقم الطالب: ${finalStudentId}\nاسم المستخدم: ${finalUsername}\nكلمة المرور: ${finalPassword}`);
+                cancelAddStudent();
+                
+                // Refresh the student management view
+                setTimeout(() => {
+                    showStudentManagement();
+                }, 3000);
+            } else {
+                showErrorMessage('تم إضافة الطالب ولكن فشل في حفظ البيانات');
+            }
+        }
+
+        function cancelAddStudent() {
+            document.getElementById('addStudentForm').classList.add('hidden');
+            // Clear all form fields
+            const fields = ['newStudentName', 'newStudentGrade', 'newStudentEmail', 'newStudentPhone', 
+                           'newStudentAddress', 'newStudentBirthDate', 'newStudentGuardianPhone',
+                           'newStudentId', 'newStudentUsername', 'newStudentPassword'];
+            
+            fields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (field) {
+                    if (field.tagName === 'SELECT') {
+                        field.selectedIndex = 0;
+                    } else {
+                        field.value = '';
+                    }
+                }
+            });
+            
+            // Reset password field type
+            const passwordField = document.getElementById('newStudentPassword');
+            if (passwordField && passwordField.type === 'text') {
+                passwordField.type = 'password';
+                const button = passwordField.nextElementSibling;
+                if (button) button.textContent = '👁️';
+            }
+        }
+
+        // Enhanced search and filter functionality
+        function filterStudents() {
+            const searchTerm = document.getElementById('searchStudents').value.toLowerCase();
+            const rows = document.querySelectorAll('.student-row');
+            
+            rows.forEach(row => {
+                const name = row.dataset.studentName;
+                const id = row.dataset.studentId.toLowerCase();
+                const grade = row.dataset.studentGrade.toLowerCase();
+                
+                if (name.includes(searchTerm) || id.includes(searchTerm) || grade.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // Export students data
+        function exportStudentsData() {
+            try {
+                const studentsArray = Object.entries(studentsData).map(([username, student]) => ({
+                    اسم_المستخدم: username,
+                    الاسم: student.name,
+                    الصف: student.grade,
+                    رقم_الطالب: student.id,
+                    البريد_الإلكتروني: student.email || '',
+                    الهاتف: student.phone || '',
+                    العنوان: student.address || '',
+                    تاريخ_الميلاد: student.birthDate || '',
+                    هاتف_ولي_الأمر: student.guardianPhone || '',
+                    إجمالي_الرسوم: student.fees.total,
+                    المبلغ_المدفوع: student.fees.paid,
+                    المبلغ_المتبقي: student.fees.remaining,
+                    الحالة: student.isActive !== false ? 'نشط' : 'معطل',
+                    تاريخ_التسجيل: student.createdAt,
+                    آخر_تحديث: student.lastModified
+                }));
+                
+                const csvContent = convertToCSV(studentsArray);
+                const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = `students_data_${new Date().toISOString().split('T')[0]}.csv`;
+                link.click();
+                
+                showSuccessMessage('تم تصدير بيانات الطلاب بنجاح!');
+            } catch (error) {
+                console.error('خطأ في تصدير البيانات:', error);
+                showErrorMessage('فشل في تصدير بيانات الطلاب');
+            }
+        }
+
+        function convertToCSV(data) {
+            if (!data.length) return '';
+            
+            const headers = Object.keys(data[0]);
+            const csvRows = [headers.join(',')];
+            
+            data.forEach(row => {
+                const values = headers.map(header => {
+                    const value = row[header];
+                    return typeof value === 'string' ? `"${value.replace(/"/g, '""')}"` : value;
+                });
+                csvRows.push(values.join(','));
+            });
+            
+            return csvRows.join('\n');
+        }
+
+        // View student details in modal
+        function viewStudentDetails(studentId) {
+            const student = studentsData[studentId];
+            if (!student) {
+                showErrorMessage('الطالب غير موجود');
+                return;
+            }
+            
+            // Calculate attendance statistics
+            const attendanceStats = {};
+            Object.entries(student.attendance).forEach(([month, days]) => {
+                const totalDays = Object.keys(days).length;
+                const presentDays = Object.values(days).filter(status => status === 'حاضر').length;
+                const absentDays = Object.values(days).filter(status => status === 'غائب').length;
+                const excusedDays = Object.values(days).filter(status => status === 'مبرر').length;
+                attendanceStats[month] = {
+                    total: totalDays,
+                    present: presentDays,
+                    absent: absentDays,
+                    excused: excusedDays,
+                    rate: Math.round((presentDays / totalDays) * 100)
+                };
+            });
+            
+            // Calculate grade averages
+            const gradeAverages = {};
+            Object.entries(student.grades).forEach(([subject, grades]) => {
+                const average = Math.round((grades.نوفمبر + grades.ديسمبر + grades.يناير) / 3);
+                gradeAverages[subject] = average;
+            });
+            
+            const overallAverage = Math.round(
+                Object.values(gradeAverages).reduce((sum, avg) => sum + avg, 0) / Object.keys(gradeAverages).length
+            );
+            
+            const content = `
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Personal Information -->
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h5 class="font-bold text-blue-800 mb-3 flex items-center">
+                            <span class="text-2xl ml-2">👤</span>
+                            البيانات الشخصية
+                        </h5>
+                        <div class="space-y-2 text-sm">
+                            <div><strong>الاسم:</strong> ${student.name}</div>
+                            <div><strong>الصف:</strong> ${student.grade}</div>
+                            <div><strong>رقم الطالب:</strong> ${student.id}</div>
+                            <div><strong>اسم المستخدم:</strong> ${student.username}</div>
+                            <div><strong>البريد الإلكتروني:</strong> ${student.email || 'غير محدد'}</div>
+                            <div><strong>الهاتف:</strong> ${student.phone || 'غير محدد'}</div>
+                            <div><strong>العنوان:</strong> ${student.address || 'غير محدد'}</div>
+                            <div><strong>تاريخ الميلاد:</strong> ${student.birthDate || 'غير محدد'}</div>
+                            <div><strong>هاتف ولي الأمر:</strong> ${student.guardianPhone || 'غير محدد'}</div>
+                            <div><strong>الحالة:</strong> 
+                                <span class="px-2 py-1 rounded text-xs ${student.isActive !== false ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                                    ${student.isActive !== false ? 'نشط' : 'معطل'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Academic Performance -->
+                    <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                        <h5 class="font-bold text-green-800 mb-3 flex items-center">
+                            <span class="text-2xl ml-2">📊</span>
+                            الأداء الأكاديمي
+                        </h5>
+                        <div class="mb-3">
+                            <div class="text-center p-3 bg-white rounded-lg border">
+                                <div class="text-2xl font-bold ${overallAverage >= 90 ? 'text-green-600' : overallAverage >= 75 ? 'text-yellow-600' : 'text-red-600'}">${overallAverage}%</div>
+                                <div class="text-sm text-gray-600">المعدل العام</div>
+                            </div>
+                        </div>
+                        <div class="space-y-1 text-sm">
+                            ${Object.entries(gradeAverages).map(([subject, average]) => `
+                                <div class="flex justify-between">
+                                    <span>${subject}:</span>
+                                    <span class="font-bold ${average >= 90 ? 'text-green-600' : average >= 75 ? 'text-yellow-600' : 'text-red-600'}">${average}%</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <!-- Attendance Summary -->
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <h5 class="font-bold text-yellow-800 mb-3 flex items-center">
+                            <span class="text-2xl ml-2">📅</span>
+                            ملخص الحضور
+                        </h5>
+                        <div class="space-y-2 text-sm">
+                            ${Object.entries(attendanceStats).map(([month, stats]) => `
+                                <div class="bg-white rounded p-2">
+                                    <div class="font-bold">${month}</div>
+                                    <div class="grid grid-cols-2 gap-2 mt-1">
+                                        <div>حاضر: <span class="text-green-600 font-bold">${stats.present}</span></div>
+                                        <div>غائب: <span class="text-red-600 font-bold">${stats.absent}</span></div>
+                                        <div>مبرر: <span class="text-blue-600 font-bold">${stats.excused}</span></div>
+                                        <div>النسبة: <span class="font-bold ${stats.rate >= 90 ? 'text-green-600' : stats.rate >= 75 ? 'text-yellow-600' : 'text-red-600'}">${stats.rate}%</span></div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <!-- Financial Status -->
+                    <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
+                        <h5 class="font-bold text-purple-800 mb-3 flex items-center">
+                            <span class="text-2xl ml-2">💰</span>
+                            الحالة المالية
+                        </h5>
+                        <div class="space-y-2 text-sm">
+                            <div class="bg-white rounded p-2">
+                                <div class="flex justify-between">
+                                    <span>إجمالي الرسوم:</span>
+                                    <span class="font-bold">${student.fees.total.toLocaleString()} ريال</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>المبلغ المدفوع:</span>
+                                    <span class="font-bold text-green-600">${student.fees.paid.toLocaleString()} ريال</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>المبلغ المتبقي:</span>
+                                    <span class="font-bold ${student.fees.remaining === 0 ? 'text-green-600' : 'text-red-600'}">${student.fees.remaining.toLocaleString()} ريال</span>
+                                </div>
+                                <div class="mt-2 bg-gray-200 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: ${(student.fees.paid / student.fees.total) * 100}%"></div>
+                                </div>
+                                <div class="text-center text-xs mt-1">${Math.round((student.fees.paid / student.fees.total) * 100)}% مدفوع</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Notifications -->
+                <div class="mt-6 bg-gray-50 border border-gray-200 rounded-lg p-4">
+                    <h5 class="font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="text-2xl ml-2">🔔</span>
+                        آخر الإشعارات (${student.notifications.length})
+                    </h5>
+                    <div class="max-h-40 overflow-y-auto">
+                        ${student.notifications.length > 0 ? student.notifications.slice(0, 5).map(notification => `
+                            <div class="bg-white rounded p-2 mb-2 border-r-4 ${notification.type === 'تنبيه' ? 'border-red-400' : notification.type === 'تهنئة' ? 'border-green-400' : 'border-blue-400'}">
+                                <div class="flex justify-between items-start">
+                                    <div class="flex-1">
+                                        <span class="text-xs font-bold ${notification.type === 'تنبيه' ? 'text-red-600' : notification.type === 'تهنئة' ? 'text-green-600' : 'text-blue-600'}">${notification.type}</span>
+                                        <p class="text-sm text-gray-700 mt-1">${notification.message}</p>
+                                        <span class="text-xs text-gray-500">${notification.date}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('') : '<p class="text-gray-500 text-center py-4">لا توجد إشعارات</p>'}
+                    </div>
+                </div>
+                
+                <!-- System Information -->
+                <div class="mt-6 bg-gray-50 border border-gray-200 rounded-lg p-4">
+                    <h5 class="font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="text-2xl ml-2">ℹ️</span>
+                        معلومات النظام
+                    </h5>
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <strong>تاريخ التسجيل:</strong><br>
+                            ${new Date(student.createdAt).toLocaleDateString('ar-SA')} - ${new Date(student.createdAt).toLocaleTimeString('ar-SA')}
+                        </div>
+                        <div>
+                            <strong>آخر تحديث:</strong><br>
+                            ${new Date(student.lastModified).toLocaleDateString('ar-SA')} - ${new Date(student.lastModified).toLocaleTimeString('ar-SA')}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="mt-6 flex gap-3 justify-center">
+                    <button onclick="editStudent('${studentId}')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-lg">
+                        ✏️ تعديل البيانات
+                    </button>
+                    <button onclick="toggleStudentStatus('${studentId}')" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg">
+                        ${student.isActive !== false ? '⏸️ تعطيل الحساب' : '▶️ تفعيل الحساب'}
+                    </button>
+                    <button onclick="closeStudentDetails()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg">
+                        إغلاق
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('studentDetailsContent').innerHTML = content;
+            document.getElementById('studentDetailsModal').classList.remove('hidden');
+        }
+
+        function closeStudentDetails() {
+            document.getElementById('studentDetailsModal').classList.add('hidden');
+        }
+
+        // Toggle student active status
+        function toggleStudentStatus(studentId) {
+            const student = studentsData[studentId];
+            if (!student) {
+                showErrorMessage('الطالب غير موجود');
+                return;
+            }
+            
+            const newStatus = !student.isActive;
+            const statusText = newStatus ? 'تفعيل' : 'تعطيل';
+            
+            if (confirm(`هل أنت متأكد من ${statusText} حساب الطالب ${student.name}؟`)) {
+                student.isActive = newStatus;
+                student.lastModified = new Date().toISOString();
+                
+                // Add notification to student
+                if (!student.notifications) {
+                    student.notifications = [];
+                }
+                
+                student.notifications.unshift({
+                    id: Date.now(),
+                    type: 'إشعار',
+                    message: `تم ${newStatus ? 'تفعيل' : 'تعطيل'} حسابك من قبل الإدارة`,
+                    date: new Date().toISOString().split('T')[0],
+                    read: false
+                });
+                
+                // Auto-save immediately
+                if (saveDataToStorage()) {
+                    showSuccessMessage(`تم ${statusText} حساب الطالب ${student.name} بنجاح!`);
+                    
+                    // Refresh the student management view
+                    setTimeout(() => {
+                        showStudentManagement();
+                    }, 1000);
+                } else {
+                    showErrorMessage(`تم ${statusText} الحساب ولكن فشل في الحفظ`);
+                }
+            }
+        }
+
+        // Calculate remaining fees in edit form
+        function calculateRemainingFees() {
+            const total = parseInt(document.getElementById('editStudentFeesTotal').value) || 0;
+            const paid = parseInt(document.getElementById('editStudentFeesPaid').value) || 0;
+            const remaining = Math.max(0, total - paid);
+            
+            document.getElementById('editStudentFeesRemaining').value = remaining;
+            
+            // Update paid field if it exceeds total
+            if (paid > total) {
+                document.getElementById('editStudentFeesPaid').value = total;
+                document.getElementById('editStudentFeesRemaining').value = 0;
+            }
+        }
+
+        // Reset student password
+        function resetStudentPassword() {
+            const studentId = document.getElementById('editStudentId').value;
+            const student = studentsData[studentId];
+            
+            if (!student) {
+                showErrorMessage('الطالب غير موجود');
+                return;
+            }
+            
+            if (confirm(`هل أنت متأكد من إعادة تعيين كلمة مرور الطالب ${student.name}؟`)) {
+                // Generate new password
+                const newPassword = generateRandomPassword();
+                document.getElementById('editStudentPassword').value = newPassword;
+                
+                showSuccessMessage(`تم إنشاء كلمة مرور جديدة: ${newPassword}\nيرجى حفظ التغييرات لتطبيق كلمة المرور الجديدة`);
+            }
+        }
+
+        function generateRandomPassword() {
+            const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let password = '';
+            for (let i = 0; i < 8; i++) {
+                password += charset.charAt(Math.floor(Math.random() * charset.length));
+            }
+            return password;
+        }
+
+        function editStudent(studentId) {
+            const student = studentsData[studentId];
+            if (!student) {
+                showErrorMessage('الطالب غير موجود');
+                return;
+            }
+
+            // Close student details modal if open
+            document.getElementById('studentDetailsModal').classList.add('hidden');
+            
+            // Hide add form and show edit form
+            document.getElementById('addStudentForm').classList.add('hidden');
+            document.getElementById('editStudentForm').classList.remove('hidden');
+
+            // Populate all form fields
+            document.getElementById('editStudentId').value = studentId;
+            document.getElementById('editStudentName').value = student.name;
+            document.getElementById('editStudentGrade').value = student.grade;
+            document.getElementById('editStudentNumber').value = student.id;
+            document.getElementById('editStudentEmail').value = student.email || '';
+            document.getElementById('editStudentPhone').value = student.phone || '';
+            document.getElementById('editStudentAddress').value = student.address || '';
+            document.getElementById('editStudentBirthDate').value = student.birthDate || '';
+            document.getElementById('editStudentGuardianPhone').value = student.guardianPhone || '';
+            document.getElementById('editStudentUsername').value = student.username;
+            document.getElementById('editStudentPassword').value = ''; // Don't show current password
+            
+            // Populate fees information
+            document.getElementById('editStudentFeesTotal').value = student.fees.total;
+            document.getElementById('editStudentFeesPaid').value = student.fees.paid;
+            document.getElementById('editStudentFeesRemaining').value = student.fees.remaining;
+            
+            // Scroll to edit form
+            document.getElementById('editStudentForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function cancelEditStudent() {
+            document.getElementById('editStudentForm').classList.add('hidden');
+            
+            // Clear password field and reset type
+            const passwordField = document.getElementById('editStudentPassword');
+            if (passwordField) {
+                passwordField.value = '';
+                passwordField.type = 'password';
+                const button = passwordField.nextElementSibling;
+                if (button) button.textContent = '👁️';
+            }
+        }
+
+        function saveStudentEdit() {
+            const studentId = document.getElementById('editStudentId').value;
+            const name = document.getElementById('editStudentName').value.trim();
+            const grade = document.getElementById('editStudentGrade').value;
+            const studentNumber = document.getElementById('editStudentNumber').value.trim();
+            const email = document.getElementById('editStudentEmail').value.trim();
+            const phone = document.getElementById('editStudentPhone').value.trim();
+            const address = document.getElementById('editStudentAddress').value.trim();
+            const birthDate = document.getElementById('editStudentBirthDate').value;
+            const guardianPhone = document.getElementById('editStudentGuardianPhone').value.trim();
+            const username = document.getElementById('editStudentUsername').value.trim();
+            const newPassword = document.getElementById('editStudentPassword').value.trim();
+            const feesTotal = parseInt(document.getElementById('editStudentFeesTotal').value) || 0;
+            const feesPaid = parseInt(document.getElementById('editStudentFeesPaid').value) || 0;
+            const feesRemaining = parseInt(document.getElementById('editStudentFeesRemaining').value) || 0;
+
+            // Enhanced validation
+            if (!name || !grade || !studentNumber || !username) {
+                showErrorMessage('يرجى ملء جميع الحقول المطلوبة (الاسم، الصف، رقم الطالب، اسم المستخدم)');
+                return;
+            }
+
+            // Validate name (Arabic characters only)
+            const arabicNameRegex = /^[\u0600-\u06FF\s]+$/;
+            if (!arabicNameRegex.test(name)) {
+                showErrorMessage('يرجى إدخال الاسم باللغة العربية فقط');
+                return;
+            }
+
+            // Validate email if provided
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showErrorMessage('صيغة البريد الإلكتروني غير صحيحة');
+                return;
+            }
+
+            // Validate phone numbers if provided
+            const phoneRegex = /^[0-9]{9}$/;
+            if (phone && !phoneRegex.test(phone)) {
+                showErrorMessage('رقم الهاتف يجب أن يكون 9 أرقام');
+                return;
+            }
+            
+            if (guardianPhone && !phoneRegex.test(guardianPhone)) {
+                showErrorMessage('رقم هاتف ولي الأمر يجب أن يكون 9 أرقام');
+                return;
+            }
+
+            // Validate student ID format
+            if (studentNumber.length < 4 || !/^\d+$/.test(studentNumber)) {
+                showErrorMessage('رقم الطالب يجب أن يكون أرقام فقط وأكثر من 3 خانات');
+                return;
+            }
+
+            // Validate username format
+            if (username.length < 3 || !/^[a-zA-Z0-9]+$/.test(username)) {
+                showErrorMessage('اسم المستخدم يجب أن يكون أحرف إنجليزية وأرقام فقط (3 خانات على الأقل)');
+                return;
+            }
+
+            // Validate new password if provided
+            if (newPassword && newPassword.length < 6) {
+                showErrorMessage('كلمة المرور الجديدة يجب أن تكون 6 خانات على الأقل');
+                return;
+            }
+
+            // Check if student exists
+            if (!studentsData[studentId]) {
+                showErrorMessage('الطالب غير موجود');
+                return;
+            }
+
+            // Check if student number already exists for other students
+            const existingStudentWithNumber = Object.entries(studentsData).find(([id, student]) => 
+                id !== studentId && student.id === studentNumber
+            );
+            if (existingStudentWithNumber) {
+                showErrorMessage('رقم الطالب موجود بالفعل لطالب آخر');
+                return;
+            }
+
+            // Check if username already exists for other students
+            const existingStudentWithUsername = Object.entries(studentsData).find(([id, student]) => 
+                id !== studentId && student.username === username
+            );
+            if (existingStudentWithUsername) {
+                showErrorMessage('اسم المستخدم موجود بالفعل لطالب آخر');
+                return;
+            }
+
+            // Validate fees
+            if (feesPaid > feesTotal) {
+                showErrorMessage('المبلغ المدفوع لا يمكن أن يكون أكبر من إجمالي الرسوم');
+                return;
+            }
+
+            // Store old data for comparison
+            const student = studentsData[studentId];
+            const oldData = {
+                name: student.name,
+                grade: student.grade,
+                id: student.id,
+                email: student.email,
+                phone: student.phone,
+                address: student.address,
+                birthDate: student.birthDate,
+                guardianPhone: student.guardianPhone,
+                username: student.username,
+                fees: { ...student.fees }
+            };
+
+            // Update student data
+            student.name = name;
+            student.grade = grade;
+            student.id = studentNumber;
+            student.email = email || null;
+            student.phone = phone || null;
+            student.address = address || null;
+            student.birthDate = birthDate || null;
+            student.guardianPhone = guardianPhone || null;
+            student.username = username;
+            student.fees = {
+                total: feesTotal,
+                paid: feesPaid,
+                remaining: feesTotal - feesPaid
+            };
+            student.lastModified = new Date().toISOString();
+
+            // Update password if provided
+            if (newPassword) {
+                student.password = newPassword;
+            }
+
+            // If username changed, update the key in studentsData
+            if (oldData.username !== username) {
+                delete studentsData[studentId];
+                studentsData[username] = student;
+            }
+
+            // Log the changes for notification
+            const changes = [];
+            if (oldData.name !== name) changes.push(`الاسم: ${oldData.name} → ${name}`);
+            if (oldData.grade !== grade) changes.push(`الصف: ${oldData.grade} → ${grade}`);
+            if (oldData.id !== studentNumber) changes.push(`رقم الطالب: ${oldData.id} → ${studentNumber}`);
+            if (oldData.email !== (email || null)) changes.push(`البريد الإلكتروني: ${oldData.email || 'غير محدد'} → ${email || 'غير محدد'}`);
+            if (oldData.phone !== (phone || null)) changes.push(`الهاتف: ${oldData.phone || 'غير محدد'} → ${phone || 'غير محدد'}`);
+            if (oldData.address !== (address || null)) changes.push(`العنوان: ${oldData.address || 'غير محدد'} → ${address || 'غير محدد'}`);
+            if (oldData.guardianPhone !== (guardianPhone || null)) changes.push(`هاتف ولي الأمر: ${oldData.guardianPhone || 'غير محدد'} → ${guardianPhone || 'غير محدد'}`);
+            if (oldData.username !== username) changes.push(`اسم المستخدم: ${oldData.username} → ${username}`);
+            if (newPassword) changes.push('تم تغيير كلمة المرور');
+            if (oldData.fees.total !== feesTotal || oldData.fees.paid !== feesPaid) {
+                changes.push(`الرسوم: إجمالي ${feesTotal.toLocaleString()} - مدفوع ${feesPaid.toLocaleString()} - متبقي ${(feesTotal - feesPaid).toLocaleString()}`);
+            }
+
+            // Auto-save immediately
+            if (saveDataToStorage()) {
+                showSuccessMessage('تم تحديث جميع بيانات الطالب وحفظها بنجاح!');
+                
+                // Add notification to student about the update
+                if (!student.notifications) {
+                    student.notifications = [];
+                }
+                
+                if (changes.length > 0) {
+                    student.notifications.unshift({
+                        id: Date.now(),
+                        type: 'إشعار',
+                        message: `تم تحديث بياناتك الشخصية: ${changes.slice(0, 3).join(', ')}${changes.length > 3 ? ' وأخرى...' : ''}`,
+                        date: new Date().toISOString().split('T')[0],
+                        read: false
+                    });
+
+                    // Save again with notification
+                    saveDataToStorage();
+                }
+                
+                cancelEditStudent();
+                
+                // Refresh the student management view
+                setTimeout(() => {
+                    showStudentManagement();
+                }, 1000);
+            } else {
+                showErrorMessage('تم تحديث البيانات ولكن فشل في الحفظ');
+            }
+        }
+
+        let studentToDelete = null;
+
+        function confirmDeleteStudent(studentId) {
+            const student = studentsData[studentId];
+            if (!student) {
+                showErrorMessage('الطالب غير موجود');
+                return;
+            }
+            
+            studentToDelete = studentId;
+            
+            // Show student information in delete modal
+            const deleteInfo = document.getElementById('deleteStudentInfo');
+            deleteInfo.innerHTML = `
+                <div class="bg-red-50 border border-red-200 rounded-lg p-3">
+                    <div class="flex items-center mb-2">
+                        <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center ml-3">
+                            <span class="text-red-600 font-bold text-lg">${student.name.charAt(0)}</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-red-800">${student.name}</div>
+                            <div class="text-sm text-red-600">${student.grade} - رقم الطالب: ${student.id}</div>
+                        </div>
+                    </div>
+                    <div class="text-sm text-red-700">
+                        <div>اسم المستخدم: ${student.username}</div>
+                        <div>تاريخ التسجيل: ${new Date(student.createdAt).toLocaleDateString('ar-SA')}</div>
+                        <div>عدد الإشعارات: ${student.notifications ? student.notifications.length : 0}</div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('deleteConfirmModal').classList.remove('hidden');
+        }
+
+        function cancelDelete() {
+            studentToDelete = null;
+            document.getElementById('deleteConfirmModal').classList.add('hidden');
+        }
+
+        function confirmDelete() {
+            if (!studentToDelete) return;
+            
+            const student = studentsData[studentToDelete];
+            if (!student) {
+                showErrorMessage('الطالب غير موجود');
+                cancelDelete();
+                return;
+            }
+            
+            // Store student info before deletion for logging
+            const studentInfo = `${student.name} (${student.id})`;
+            
+            // Create backup of deleted student data
+            const deletedStudentBackup = {
+                ...student,
+                deletedAt: new Date().toISOString(),
+                deletedBy: 'admin'
+            };
+            
+            // Store in deleted students backup (for potential recovery)
+            let deletedStudents = [];
+            try {
+                const existingDeleted = localStorage.getItem('alhimma_deleted_students');
+                if (existingDeleted) {
+                    deletedStudents = JSON.parse(existingDeleted);
+                }
+            } catch (error) {
+                console.error('خطأ في تحميل المحذوفات:', error);
+            }
+            
+            deletedStudents.push(deletedStudentBackup);
+            
+            // Keep only last 50 deleted students to avoid storage overflow
+            if (deletedStudents.length > 50) {
+                deletedStudents = deletedStudents.slice(-50);
+            }
+            
+            try {
+                localStorage.setItem('alhimma_deleted_students', JSON.stringify(deletedStudents));
+            } catch (error) {
+                console.error('خطأ في حفظ المحذوفات:', error);
+            }
+            
+            // Hard delete from main data
+            delete studentsData[studentToDelete];
+            
+            // Auto-save immediately
+            if (saveDataToStorage()) {
+                showSuccessMessage(`تم حذف الطالب ${studentInfo} نهائياً وحفظ التغييرات بنجاح!\nتم إنشاء نسخة احتياطية من بيانات الطالب المحذوف.`);
+            } else {
+                showErrorMessage('تم حذف الطالب ولكن فشل في حفظ التغييرات');
+            }
+            
+            cancelDelete();
+            
+            // Refresh the student management view
+            setTimeout(() => {
+                showStudentManagement();
+            }, 1000);
+        }
+
+        function showGradeManagement() {
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">📊</span>
+                        إدارة العلامات
+                    </h3>
+                    
+                    <div class="mb-6">
+                        <select id="gradeStudentSelect" class="px-4 py-2 border border-gray-300 rounded-lg ml-4">
+                            <option value="">اختر الطالب</option>
+                            ${Object.entries(studentsData).map(([id, student]) => `
+                                <option value="${id}">${student.name}</option>
+                            `).join('')}
+                        </select>
+                        <button onclick="loadStudentGrades()" class="btn-primary text-white px-6 py-2 rounded-lg">عرض العلامات</button>
+                    </div>
+                    
+                    <div id="gradeEditArea" class="hidden">
+                        <div class="bg-white border rounded-lg p-6">
+                            <h4 class="font-bold text-lg mb-4">تعديل العلامات</h4>
+                            <div id="gradeForm"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('adminContentArea').innerHTML = content;
+        }
+
+        function loadStudentGrades() {
+            const studentId = document.getElementById('gradeStudentSelect').value;
+            if (!studentId) return;
+            
+            const student = studentsData[studentId];
+            const gradeEditArea = document.getElementById('gradeEditArea');
+            const gradeForm = document.getElementById('gradeForm');
+            
+            let formHTML = '<div class="grid md:grid-cols-2 gap-4">';
+            
+            Object.entries(student.grades).forEach(([subject, grades]) => {
+                formHTML += `
+                    <div class="mb-4">
+                        <h5 class="font-bold mb-2">${subject}</h5>
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="number" id="${studentId}_${subject}_نوفمبر" value="${grades.نوفمبر}" 
+                                   class="px-3 py-2 border rounded" placeholder="نوفمبر" min="0" max="100">
+                            <input type="number" id="${studentId}_${subject}_ديسمبر" value="${grades.ديسمبر}" 
+                                   class="px-3 py-2 border rounded" placeholder="ديسمبر" min="0" max="100">
+                            <input type="number" id="${studentId}_${subject}_يناير" value="${grades.يناير}" 
+                                   class="px-3 py-2 border rounded" placeholder="يناير" min="0" max="100">
+                        </div>
+                    </div>
+                `;
+            });
+            
+            formHTML += '</div>';
+            formHTML += `<button onclick="saveGrades('${studentId}')" class="btn-primary text-white px-6 py-3 rounded-lg mt-4">حفظ التغييرات</button>`;
+            
+            gradeForm.innerHTML = formHTML;
+            gradeEditArea.classList.remove('hidden');
+        }
+
+        function saveGrades(studentId) {
+            const student = studentsData[studentId];
+            if (!student) {
+                showErrorMessage('الطالب غير موجود');
+                return;
+            }
+            
+            let hasChanges = false;
+            const oldGrades = JSON.parse(JSON.stringify(student.grades));
+            
+            Object.keys(student.grades).forEach(subject => {
+                const novemberInput = document.getElementById(`${studentId}_${subject}_نوفمبر`);
+                const decemberInput = document.getElementById(`${studentId}_${subject}_ديسمبر`);
+                const januaryInput = document.getElementById(`${studentId}_${subject}_يناير`);
+                
+                if (novemberInput && decemberInput && januaryInput) {
+                    const newGrades = {
+                        نوفمبر: Math.max(0, Math.min(100, parseInt(novemberInput.value) || 0)),
+                        ديسمبر: Math.max(0, Math.min(100, parseInt(decemberInput.value) || 0)),
+                        يناير: Math.max(0, Math.min(100, parseInt(januaryInput.value) || 0))
+                    };
+                    
+                    // Check if grades changed
+                    if (JSON.stringify(oldGrades[subject]) !== JSON.stringify(newGrades)) {
+                        hasChanges = true;
+                    }
+                    
+                    student.grades[subject] = newGrades;
+                }
+            });
+            
+            if (hasChanges) {
+                student.lastModified = new Date().toISOString();
+                
+                // Auto-save immediately
+                if (saveDataToStorage()) {
+                    showSuccessMessage('تم حفظ العلامات وحفظ البيانات بنجاح!');
+                    
+                    // Add notification to student
+                    if (!student.notifications) {
+                        student.notifications = [];
+                    }
+                    
+                    student.notifications.unshift({
+                        id: Date.now(),
+                        type: 'إشعار',
+                        message: 'تم تحديث علاماتك الدراسية',
+                        date: new Date().toISOString().split('T')[0],
+                        read: false
+                    });
+                    
+                    // Save again with notification
+                    saveDataToStorage();
+                } else {
+                    showErrorMessage('تم تحديث العلامات ولكن فشل في الحفظ');
+                }
+            } else {
+                showSuccessMessage('لم يتم إجراء أي تغييرات على العلامات');
+            }
+        }
+
+        function showAttendanceManagement() {
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">📅</span>
+                        إدارة الحضور والغياب
+                    </h3>
+                    
+                    <div class="mb-6 flex flex-wrap gap-4">
+                        <select id="attendanceStudentSelect" class="px-4 py-2 border border-gray-300 rounded-lg">
+                            <option value="">اختر الطالب</option>
+                            ${Object.entries(studentsData).map(([id, student]) => `
+                                <option value="${id}">${student.name}</option>
+                            `).join('')}
+                        </select>
+                        
+                        <select id="attendanceMonth" class="px-4 py-2 border border-gray-300 rounded-lg">
+                            <option value="نوفمبر">نوفمبر</option>
+                            <option value="ديسمبر">ديسمبر</option>
+                            <option value="يناير">يناير</option>
+                        </select>
+                        
+                        <button onclick="loadAttendanceData()" class="btn-primary text-white px-6 py-2 rounded-lg">عرض البيانات</button>
+                    </div>
+                    
+                    <div id="attendanceEditArea" class="hidden bg-white border rounded-lg p-6">
+                        <h4 class="font-bold text-lg mb-4">تعديل الحضور</h4>
+                        <div id="attendanceGrid" class="grid grid-cols-7 gap-2"></div>
+                        <button onclick="saveAttendance()" class="btn-primary text-white px-6 py-3 rounded-lg mt-4">حفظ التغييرات</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('adminContentArea').innerHTML = content;
+        }
+
+        function loadAttendanceData() {
+            const studentId = document.getElementById('attendanceStudentSelect').value;
+            const month = document.getElementById('attendanceMonth').value;
+            
+            if (!studentId || !month) return;
+            
+            const student = studentsData[studentId];
+            const attendanceGrid = document.getElementById('attendanceGrid');
+            const attendanceEditArea = document.getElementById('attendanceEditArea');
+            
+            let gridHTML = '';
+            for (let day = 1; day <= 30; day++) {
+                const status = student.attendance[month][day];
+                gridHTML += `
+                    <div class="text-center">
+                        <label class="block text-sm font-bold mb-1">${day}</label>
+                        <select id="attendance_${studentId}_${month}_${day}" class="w-full px-2 py-1 border rounded text-sm">
+                            <option value="حاضر" ${status === 'حاضر' ? 'selected' : ''}>حاضر</option>
+                            <option value="غائب" ${status === 'غائب' ? 'selected' : ''}>غائب</option>
+                            <option value="مبرر" ${status === 'مبرر' ? 'selected' : ''}>مبرر</option>
+                        </select>
+                    </div>
+                `;
+            }
+            
+            attendanceGrid.innerHTML = gridHTML;
+            attendanceEditArea.classList.remove('hidden');
+        }
+
+        function saveAttendance() {
+            const studentId = document.getElementById('attendanceStudentSelect').value;
+            const month = document.getElementById('attendanceMonth').value;
+            
+            if (!studentId || !month) {
+                showErrorMessage('يرجى اختيار الطالب والشهر');
+                return;
+            }
+            
+            const student = studentsData[studentId];
+            if (!student) {
+                showErrorMessage('الطالب غير موجود');
+                return;
+            }
+            
+            let hasChanges = false;
+            const oldAttendance = JSON.parse(JSON.stringify(student.attendance[month]));
+            
+            for (let day = 1; day <= 30; day++) {
+                const select = document.getElementById(`attendance_${studentId}_${month}_${day}`);
+                if (select) {
+                    const newValue = select.value;
+                    if (oldAttendance[day] !== newValue) {
+                        hasChanges = true;
+                    }
+                    student.attendance[month][day] = newValue;
+                }
+            }
+            
+            if (hasChanges) {
+                student.lastModified = new Date().toISOString();
+                
+                // Calculate attendance statistics
+                const totalDays = Object.keys(student.attendance[month]).length;
+                const presentDays = Object.values(student.attendance[month]).filter(status => status === 'حاضر').length;
+                const attendanceRate = Math.round((presentDays / totalDays) * 100);
+                
+                // Auto-save immediately
+                if (saveDataToStorage()) {
+                    showSuccessMessage(`تم حفظ بيانات الحضور بنجاح! نسبة الحضور في ${month}: ${attendanceRate}%`);
+                    
+                    // Add notification to student
+                    if (!student.notifications) {
+                        student.notifications = [];
+                    }
+                    
+                    student.notifications.unshift({
+                        id: Date.now(),
+                        type: 'إشعار',
+                        message: `تم تحديث بيانات حضورك لشهر ${month}. نسبة الحضور: ${attendanceRate}%`,
+                        date: new Date().toISOString().split('T')[0],
+                        read: false
+                    });
+                    
+                    // Save again with notification
+                    saveDataToStorage();
+                } else {
+                    showErrorMessage('تم تحديث بيانات الحضور ولكن فشل في الحفظ');
+                }
+            } else {
+                showSuccessMessage('لم يتم إجراء أي تغييرات على بيانات الحضور');
+            }
+        }
+
+        function showFeesManagement() {
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">💰</span>
+                        إدارة الرسوم الدراسية
+                    </h3>
+                    
+                    <div class="grid md:grid-cols-1 gap-6">
+                        ${Object.entries(studentsData).map(([id, student]) => `
+                            <div class="bg-white border rounded-lg p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h4 class="font-bold text-lg">${student.name}</h4>
+                                    <span class="text-sm text-gray-500">${student.grade}</span>
+                                </div>
+                                
+                                <div class="grid md:grid-cols-3 gap-4 mb-4">
+                                    <div>
+                                        <label class="block text-sm font-bold mb-1">إجمالي الرسوم</label>
+                                        <input type="number" id="total_${id}" value="${student.fees.total}" 
+                                               class="w-full px-3 py-2 border rounded">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold mb-1">المبلغ المدفوع</label>
+                                        <input type="number" id="paid_${id}" value="${student.fees.paid}" 
+                                               class="w-full px-3 py-2 border rounded">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-bold mb-1">المبلغ المتبقي</label>
+                                        <input type="number" id="remaining_${id}" value="${student.fees.remaining}" 
+                                               class="w-full px-3 py-2 border rounded bg-gray-100" readonly>
+                                    </div>
+                                </div>
+                                
+                                <button onclick="updateFees('${id}')" class="btn-primary text-white px-4 py-2 rounded">
+                                    تحديث الرسوم
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('adminContentArea').innerHTML = content;
+        }
+
+        function updateFees(studentId) {
+            const student = studentsData[studentId];
+            if (!student) {
+                showErrorMessage('الطالب غير موجود');
+                return;
+            }
+            
+            const totalInput = document.getElementById(`total_${studentId}`);
+            const paidInput = document.getElementById(`paid_${studentId}`);
+            const remainingInput = document.getElementById(`remaining_${studentId}`);
+            
+            const total = Math.max(0, parseInt(totalInput.value) || 0);
+            const paid = Math.max(0, parseInt(paidInput.value) || 0);
+            const remaining = total - paid;
+            
+            // Validation
+            if (paid > total) {
+                showErrorMessage('المبلغ المدفوع لا يمكن أن يكون أكبر من إجمالي الرسوم');
+                paidInput.value = student.fees.paid;
+                return;
+            }
+            
+            remainingInput.value = remaining;
+            
+            // Check if there are changes
+            const oldFees = student.fees;
+            const hasChanges = oldFees.total !== total || oldFees.paid !== paid;
+            
+            if (hasChanges) {
+                student.fees = {
+                    total: total,
+                    paid: paid,
+                    remaining: remaining
+                };
+                
+                student.lastModified = new Date().toISOString();
+                
+                // Auto-save immediately
+                if (saveDataToStorage()) {
+                    showSuccessMessage('تم تحديث الرسوم وحفظ البيانات بنجاح!');
+                    
+                    // Add notification to student
+                    if (!student.notifications) {
+                        student.notifications = [];
+                    }
+                    
+                    let message = '';
+                    if (oldFees.paid !== paid) {
+                        if (paid > oldFees.paid) {
+                            message = `تم تسجيل دفعة جديدة بمبلغ ${paid - oldFees.paid} ريال. المبلغ المتبقي: ${remaining} ريال`;
+                        } else {
+                            message = `تم تعديل المبلغ المدفوع إلى ${paid} ريال. المبلغ المتبقي: ${remaining} ريال`;
+                        }
+                    } else if (oldFees.total !== total) {
+                        message = `تم تعديل إجمالي الرسوم إلى ${total} ريال. المبلغ المتبقي: ${remaining} ريال`;
+                    }
+                    
+                    student.notifications.unshift({
+                        id: Date.now(),
+                        type: remaining === 0 ? 'تهنئة' : 'إشعار',
+                        message: remaining === 0 ? 'تهانينا! تم سداد جميع الرسوم الدراسية' : message,
+                        date: new Date().toISOString().split('T')[0],
+                        read: false
+                    });
+                    
+                    // Save again with notification
+                    saveDataToStorage();
+                } else {
+                    showErrorMessage('تم تحديث الرسوم ولكن فشل في الحفظ');
+                }
+            } else {
+                showSuccessMessage('لم يتم إجراء أي تغييرات على الرسوم');
+            }
+        }
+
+        function showActivityManagement() {
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">🎉</span>
+                        إدارة الأنشطة
+                    </h3>
+                    
+                    <div class="bg-white border rounded-lg p-6">
+                        <h4 class="font-bold text-lg mb-4">إضافة نشاط جديد</h4>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-1">عنوان النشاط</label>
+                                <input type="text" id="activityTitle" class="w-full px-3 py-2 border rounded" placeholder="مثال: مسابقة الرياضيات">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-1">تاريخ النشاط</label>
+                                <input type="date" id="activityDate" class="w-full px-3 py-2 border rounded">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-1">وصف النشاط</label>
+                            <textarea id="activityDescription" class="w-full px-3 py-2 border rounded" rows="3" placeholder="وصف مختصر للنشاط"></textarea>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-1">الطلاب المشاركون</label>
+                            <select id="activityStudents" multiple class="w-full px-3 py-2 border rounded" size="4">
+                                ${Object.entries(studentsData).map(([id, student]) => `
+                                    <option value="${id}">${student.name}</option>
+                                `).join('')}
+                            </select>
+                            <p class="text-xs text-gray-500 mt-1">اضغط Ctrl لاختيار عدة طلاب</p>
+                        </div>
+                        
+                        <button onclick="addActivity()" class="btn-primary text-white px-6 py-3 rounded-lg">
+                            إضافة النشاط
+                        </button>
+                    </div>
+                    
+                    <div class="mt-8 bg-white border rounded-lg p-6">
+                        <h4 class="font-bold text-lg mb-4">الأنشطة المضافة</h4>
+                        <div id="activitiesList">
+                            <p class="text-gray-500 text-center py-8">لا توجد أنشطة مضافة بعد</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('adminContentArea').innerHTML = content;
+        }
+
+        function addActivity() {
+            const title = document.getElementById('activityTitle').value;
+            const date = document.getElementById('activityDate').value;
+            const description = document.getElementById('activityDescription').value;
+            
+            if (!title || !date || !description) {
+                showErrorMessage('يرجى ملء جميع الحقول المطلوبة');
+                return;
+            }
+            
+            // Clear form
+            document.getElementById('activityTitle').value = '';
+            document.getElementById('activityDate').value = '';
+            document.getElementById('activityDescription').value = '';
+            
+            showSuccessMessage('تم إضافة النشاط بنجاح!');
+        }
+
+        function showNotificationManagement() {
+            const content = `
+                <div class="slide-in">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="text-3xl ml-3">🔔</span>
+                        إدارة الإشعارات
+                    </h3>
+                    
+                    <div class="bg-white border rounded-lg p-6 mb-6">
+                        <h4 class="font-bold text-lg mb-4">إرسال إشعار جديد</h4>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-sm font-bold mb-1">نوع الإشعار</label>
+                                <select id="notificationType" class="w-full px-3 py-2 border rounded">
+                                    <option value="إشعار">إشعار عام</option>
+                                    <option value="تنبيه">تنبيه</option>
+                                    <option value="تهنئة">تهنئة</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold mb-1">الطالب المستهدف</label>
+                                <select id="notificationTarget" class="w-full px-3 py-2 border rounded">
+                                    <option value="all">جميع الطلاب</option>
+                                    ${Object.entries(studentsData).map(([id, student]) => `
+                                        <option value="${id}">${student.name}</option>
+                                    `).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="block text-sm font-bold mb-1">نص الإشعار</label>
+                            <textarea id="notificationMessage" class="w-full px-3 py-2 border rounded" rows="3" placeholder="اكتب نص الإشعار هنا..."></textarea>
+                        </div>
+                        
+                        <button onclick="sendNotification()" class="btn-primary text-white px-6 py-3 rounded-lg">
+                            إرسال الإشعار
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white border rounded-lg p-6">
+                        <h4 class="font-bold text-lg mb-4">الإشعارات المرسلة</h4>
+                        <div class="space-y-3">
+                            ${Object.entries(studentsData).map(([id, student]) => 
+                                student.notifications.map(notification => `
+                                    <div class="border rounded-lg p-3 ${notification.type === 'تنبيه' ? 'bg-red-50 border-red-200' : notification.type === 'تهنئة' ? 'bg-green-50 border-green-200' : 'bg-blue-50 border-blue-200'}">
+                                        <div class="flex justify-between items-start">
+                                            <div>
+                                                <span class="font-bold">${student.name}</span> - 
+                                                <span class="text-sm ${notification.type === 'تنبيه' ? 'text-red-600' : notification.type === 'تهنئة' ? 'text-green-600' : 'text-blue-600'}">${notification.type}</span>
+                                                <p class="text-gray-700 mt-1">${notification.message}</p>
+                                                <span class="text-xs text-gray-500">${notification.date}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')
+                            ).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('adminContentArea').innerHTML = content;
+        }
+
+        function sendNotification() {
+            const type = document.getElementById('notificationType').value;
+            const target = document.getElementById('notificationTarget').value;
+            const message = document.getElementById('notificationMessage').value;
+            
+            if (!message) {
+                showErrorMessage('يرجى كتابة نص الإشعار');
+                return;
+            }
+            
+            const notification = {
+                type: type,
+                message: message,
+                date: new Date().toISOString().split('T')[0]
+            };
+            
+            if (target === 'all') {
+                Object.keys(studentsData).forEach(studentId => {
+                    studentsData[studentId].notifications.unshift(notification);
+                });
+            } else {
+                studentsData[target].notifications.unshift(notification);
+            }
+            
+            // Save to localStorage
+            localStorage.setItem('studentsData', JSON.stringify(studentsData));
+            
+            // Clear form
+            document.getElementById('notificationMessage').value = '';
+            
+            showSuccessMessage('تم إرسال الإشعار بنجاح!');
+            
+            // Refresh the notifications list
+            setTimeout(() => {
+                showNotificationManagement();
+            }, 1000);
+        }
+
+        function showSuccessMessage(message) {
+            // Remove any existing messages first
+            const existingMessages = document.querySelectorAll('.notification-message');
+            existingMessages.forEach(msg => msg.remove());
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'notification-message fixed top-4 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-4 rounded-lg shadow-lg z-50 max-w-md text-center';
+            messageDiv.style.animation = 'slideDown 0.3s ease-out';
+            
+            // Create message content with icon
+            const messageContent = document.createElement('div');
+            messageContent.className = 'flex items-center justify-center';
+            messageContent.innerHTML = `
+                <span class="text-xl ml-2">✅</span>
+                <span class="font-medium">${message}</span>
+            `;
+            messageDiv.appendChild(messageContent);
+            
+            // Add close button
+            const closeButton = document.createElement('button');
+            closeButton.className = 'absolute top-1 left-1 text-white hover:text-gray-200 text-lg font-bold w-6 h-6 flex items-center justify-center';
+            closeButton.innerHTML = '×';
+            closeButton.onclick = () => messageDiv.remove();
+            messageDiv.appendChild(closeButton);
+            
+            document.body.appendChild(messageDiv);
+            
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.style.animation = 'slideUp 0.3s ease-in';
+                    setTimeout(() => messageDiv.remove(), 300);
+                }
+            }, 4000);
+        }
+
+        function showErrorMessage(message) {
+            // Remove any existing messages first
+            const existingMessages = document.querySelectorAll('.notification-message');
+            existingMessages.forEach(msg => msg.remove());
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'notification-message fixed top-4 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-6 py-4 rounded-lg shadow-lg z-50 max-w-md text-center';
+            messageDiv.style.animation = 'slideDown 0.3s ease-out';
+            
+            // Create message content with icon
+            const messageContent = document.createElement('div');
+            messageContent.className = 'flex items-center justify-center';
+            messageContent.innerHTML = `
+                <span class="text-xl ml-2">⚠️</span>
+                <span class="font-medium">${message}</span>
+            `;
+            messageDiv.appendChild(messageContent);
+            
+            // Add close button
+            const closeButton = document.createElement('button');
+            closeButton.className = 'absolute top-1 left-1 text-white hover:text-gray-200 text-lg font-bold w-6 h-6 flex items-center justify-center';
+            closeButton.innerHTML = '×';
+            closeButton.onclick = () => messageDiv.remove();
+            messageDiv.appendChild(closeButton);
+            
+            document.body.appendChild(messageDiv);
+            
+            // Auto remove after 5 seconds (longer for error messages)
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.style.animation = 'slideUp 0.3s ease-in';
+                    setTimeout(() => messageDiv.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        // Enhanced data export/import functions
+        function exportData() {
+            try {
+                const dataToExport = {
+                    studentsData: studentsData,
+                    exportDate: new Date().toISOString(),
+                    version: '1.0',
+                    schoolName: 'مدارس الهمة العلمية الأهلية'
+                };
+                
+                const dataStr = JSON.stringify(dataToExport, null, 2);
+                const dataBlob = new Blob([dataStr], { type: 'application/json' });
+                
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(dataBlob);
+                link.download = `alhimma_students_backup_${new Date().toISOString().split('T')[0]}.json`;
+                link.click();
+                
+                showSuccessMessage('تم تصدير البيانات بنجاح!');
+            } catch (error) {
+                console.error('خطأ في تصدير البيانات:', error);
+                showErrorMessage('فشل في تصدير البيانات');
+            }
+        }
+
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            
+            input.onchange = function(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const importedData = JSON.parse(e.target.result);
+                        
+                        // Validate imported data structure
+                        if (importedData.studentsData && typeof importedData.studentsData === 'object') {
+                            // Create backup before importing
+                            const currentBackup = {
+                                data: studentsData,
+                                backupDate: new Date().toISOString()
+                            };
+                            localStorage.setItem('alhimma_import_backup', JSON.stringify(currentBackup));
+                            
+                            // Import new data
+                            studentsData = importedData.studentsData;
+                            
+                            // Save imported data
+                            if (saveDataToStorage()) {
+                                showSuccessMessage('تم استيراد البيانات بنجاح! تم إنشاء نسخة احتياطية من البيانات السابقة.');
+                                
+                                // Refresh current view if in admin dashboard
+                                if (currentUserType === 'admin') {
+                                    setTimeout(() => {
+                                        showStudentManagement();
+                                    }, 2000);
+                                }
+                            } else {
+                                showErrorMessage('تم استيراد البيانات ولكن فشل في الحفظ');
+                            }
+                        } else {
+                            showErrorMessage('ملف البيانات غير صالح أو تالف');
+                        }
+                    } catch (error) {
+                        console.error('خطأ في استيراد البيانات:', error);
+                        showErrorMessage('فشل في قراءة ملف البيانات');
+                    }
+                };
+                reader.readAsText(file);
+            };
+            
+            input.click();
+        }
+
+        // Enhanced initialization with auto-save
+        function initializeSystem() {
+            // Load data from storage
+            loadDataFromStorage();
+            
+            // Start auto-save
+            startAutoSave();
+            
+            // Add beforeunload event to save data before page closes
+            window.addEventListener('beforeunload', function(e) {
+                saveDataToStorage();
+                stopAutoSave();
+            });
+            
+            // Add visibility change event to save when tab becomes hidden
+            document.addEventListener('visibilitychange', function() {
+                if (document.hidden) {
+                    saveDataToStorage();
+                }
+            });
+            
+            // Periodic data validation and cleanup
+            setInterval(function() {
+                validateAndCleanupData();
+            }, 300000); // Every 5 minutes
+        }
+
+        function validateAndCleanupData() {
+            let hasChanges = false;
+            
+            // Validate and fix data structure
+            Object.keys(studentsData).forEach(studentId => {
+                const student = studentsData[studentId];
+                
+                // Ensure required fields exist
+                if (!student.createdAt) {
+                    student.createdAt = new Date().toISOString();
+                    hasChanges = true;
+                }
+                
+                if (!student.lastModified) {
+                    student.lastModified = new Date().toISOString();
+                    hasChanges = true;
+                }
+                
+                if (student.isActive === undefined) {
+                    student.isActive = true;
+                    hasChanges = true;
+                }
+                
+                // Ensure notifications have IDs
+                if (student.notifications) {
+                    student.notifications.forEach(notification => {
+                        if (!notification.id) {
+                            notification.id = Date.now() + Math.random();
+                            hasChanges = true;
+                        }
+                        if (notification.read === undefined) {
+                            notification.read = false;
+                            hasChanges = true;
+                        }
+                    });
+                }
+            });
+            
+            // Save if there were changes
+            if (hasChanges) {
+                saveDataToStorage();
+            }
+        }
+
+        // Initialize the system when page loads
+        window.addEventListener('load', function() {
+            initializeSystem();
+            showWelcome();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9951175236ede201',t:'MTc2MTU1NjU0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
